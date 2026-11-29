@@ -11285,7 +11285,12 @@
       }
     ]
   },
-  "updated_at": "2026-11-28T19:34:54.544171+00:00",
-  "had_failure": false,
-  "failed_keys": []
+  "updated_at": "2026-11-29T19:59:19.974947+00:00",
+  "had_failure": true,
+  "failed_keys": [
+    "nominal_pct",
+    "primario_pct",
+    "divida_liquida_pct",
+    "divida_bruta_pct"
+  ]
 }
