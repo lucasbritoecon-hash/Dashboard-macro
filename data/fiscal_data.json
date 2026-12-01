@@ -1148,6 +1148,10 @@
       {
         "data": "01/09/2026",
         "valor": 9.52
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 9.43
       }
     ],
     "primario_pct": [
@@ -2298,6 +2302,10 @@
       {
         "data": "01/09/2026",
         "valor": 0.52
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 0.4
       }
     ],
     "nominal_brl": [
@@ -3448,6 +3456,10 @@
       {
         "data": "01/09/2026",
         "valor": 1275081.82
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 1269503.85
       }
     ],
     "primario_brl": [
@@ -4598,6 +4610,10 @@
       {
         "data": "01/09/2026",
         "valor": 70121.05
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 53455.93
       }
     ],
     "divida_liquida_pct": [
@@ -5792,6 +5808,10 @@
       {
         "data": "01/09/2026",
         "valor": 70.0
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 69.7
       }
     ],
     "divida_bruta_pct": [
@@ -6746,6 +6766,10 @@
       {
         "data": "01/09/2026",
         "valor": 82.95
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 83.7
       }
     ],
     "divida_liquida_brl": [
@@ -7940,6 +7964,10 @@
       {
         "data": "01/09/2026",
         "valor": 9379279.09
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 9382811.7
       }
     ],
     "divida_bruta_brl": [
@@ -8894,6 +8922,10 @@
       {
         "data": "01/09/2026",
         "valor": 11113782.53
+      },
+      {
+        "data": "01/10/2026",
+        "valor": 11268267.83
       }
     ],
     "divida_liquida_estatais_pct": [
@@ -10088,6 +10120,10 @@
       {
         "data": "01/09/2026",
         "valor": -0.13
+      },
+      {
+        "data": "01/10/2026",
+        "valor": -0.12
       }
     ],
     "divida_liquida_estatais_usd": [
@@ -11282,15 +11318,14 @@
       {
         "data": "01/09/2026",
         "valor": -3322.09
+      },
+      {
+        "data": "01/10/2026",
+        "valor": -2993.64
       }
     ]
   },
-  "updated_at": "2026-11-29T19:59:19.974947+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "nominal_pct",
-    "primario_pct",
-    "divida_liquida_pct",
-    "divida_bruta_pct"
-  ]
+  "updated_at": "2026-12-01T01:09:09.590227+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }
