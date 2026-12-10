@@ -11325,9 +11325,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-08T23:09:24.068452+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "divida_liquida_pct"
-  ]
+  "updated_at": "2026-12-10T02:27:27.676542+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }
