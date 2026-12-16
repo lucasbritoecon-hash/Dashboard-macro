@@ -6378,7 +6378,14 @@
       }
     }
   },
-  "updated_at": "2026-12-16T15:00:27.644017+00:00",
-  "had_failure": false,
-  "failed_keys": []
+  "updated_at": "2026-12-16T21:02:16.199912+00:00",
+  "had_failure": true,
+  "failed_keys": [
+    "nucleos",
+    "selic",
+    "taylor",
+    "juro_real",
+    "credito",
+    "cambio"
+  ]
 }

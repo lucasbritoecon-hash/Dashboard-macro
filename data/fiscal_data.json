@@ -13901,7 +13901,20 @@
       }
     ]
   },
-  "updated_at": "2026-12-16T14:58:57.126817+00:00",
-  "had_failure": false,
-  "failed_keys": []
+  "updated_at": "2026-12-16T20:52:27.298667+00:00",
+  "had_failure": true,
+  "failed_keys": [
+    "nominal_pct",
+    "primario_pct",
+    "nominal_brl",
+    "primario_brl",
+    "divida_liquida_pct",
+    "divida_bruta_pct",
+    "divida_liquida_brl",
+    "divida_bruta_brl",
+    "divida_bruta_intl_pct",
+    "divida_bruta_intl_brl",
+    "divida_liquida_estatais_pct",
+    "divida_liquida_estatais_usd"
+  ]
 }

@@ -1507,7 +1507,10 @@
       }
     }
   },
-  "updated_at": "2026-12-16T15:01:07.263750+00:00",
-  "had_failure": false,
-  "failed_keys": []
+  "updated_at": "2026-12-16T21:10:29.192923+00:00",
+  "had_failure": true,
+  "failed_keys": [
+    "quadro",
+    "desancoragem"
+  ]
 }
