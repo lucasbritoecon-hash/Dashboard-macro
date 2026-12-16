@@ -5,4 +5,7 @@ numpy
 scipy
 xlrd
 openpyxl
-x13binary  # opcional: binario do X-13ARIMA-SEATS pronto pra uso (local e CI); sem isso, cai no fallback STL em desemprego_sa
+pyyaml
+# X-13ARIMA-SEATS (dessazonalizacao do desemprego) NAO vem pelo pip: o pacote
+# "x13binary" traz a versao HTML, que o statsmodels nao le. No GitHub Actions o
+# binario vem do apt (sudo apt-get install x13as). Localmente, ver o README.

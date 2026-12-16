@@ -154,6 +154,46 @@
   .kpi-box .kpi-value{ font-family:'Space Grotesk', sans-serif; font-size:36px; font-weight:600; color: var(--white); line-height:1; }
   .kpi-box .kpi-sub{ font-size:11.5px; color: var(--muted); margin-top:8px; font-family:'JetBrains Mono', monospace; }
 
+  /* ---- downloads por grafico ---- */
+  .dl-group{ display:flex; gap:6px; margin-left:auto; }
+  .dl-btn{
+    background: var(--bg-elev-2); border:1px solid var(--border); color: var(--muted);
+    font-family:'JetBrains Mono', monospace; font-size:11px; padding:5px 10px; border-radius:7px; cursor:pointer;
+  }
+  .dl-btn:hover{ color: var(--white); border-color: var(--muted-2); }
+
+  /* ---- Fontes e Metodologia ---- */
+  /* ---- Expectativas ---- */
+  .focus-table tbody tr:last-child{ font-weight:400; border-top:none; }
+  .focus-table td.up{ color:#F5A623; }
+  .focus-table td.down{ color: var(--green); }
+  .focus-table td small{ color: var(--muted); font-family:'JetBrains Mono', monospace; font-size:10.5px; margin-left:4px; }
+  .focus-table th.ano{ text-align:center; border-left:1px solid var(--border); }
+  .focus-table td.ano-ini{ border-left:1px solid var(--border); }
+
+  .src-filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; align-items:center; }
+  .src-filters select, .src-filters input{
+    background: var(--bg-elev-2); border:1px solid var(--border); color: var(--white);
+    font-family:'Inter', sans-serif; font-size:13px; padding:8px 12px; border-radius:9px;
+  }
+  .src-filters input{ flex:1; min-width:200px; }
+  .src-count{ font-size:12px; color: var(--muted); font-family:'JetBrains Mono', monospace; }
+  .src-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
+  .src-card{ background: var(--bg-elev); border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; gap:8px; }
+  .src-card h4{ font-family:'Space Grotesk', sans-serif; font-size:15px; margin:0; font-weight:600; line-height:1.35; }
+  .src-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .src-tag{ font-size:10.5px; font-family:'JetBrains Mono', monospace; padding:2px 8px; border-radius:6px; background: var(--bg-elev-2); border:1px solid var(--border); color: var(--muted); }
+  .src-tag.fonte{ color:#0C0A14; background: var(--blue); border-color: transparent; font-weight:600; }
+  .src-tag.fonte.IBGE{ background: var(--green); }
+  .src-tag.fonte.Tesouro{ background: #F5A623; }
+  .src-tag.fonte.CIEM{ background: var(--purple); }
+  .src-card dl{ margin:0; display:grid; grid-template-columns: 104px 1fr; gap:4px 10px; font-size:12px; }
+  .src-card dt{ color: var(--muted); }
+  .src-card dd{ margin:0; color: var(--white); word-break: break-word; }
+  .src-card a{ color: var(--blue); text-decoration:none; font-size:12px; }
+  .src-card a:hover{ text-decoration:underline; }
+  .src-links{ display:flex; gap:14px; margin-top:auto; padding-top:6px; }
+
   footer{ text-align:center; color: var(--muted-2); font-size:12px; padding: 10px 0 30px; }
   footer a{ color: var(--blue); text-decoration:none; }
 
@@ -208,7 +248,8 @@
     <div class="tab" data-page="politica-monetaria">Política Monetária</div>
     <div class="tab" data-page="inflacao">Inflação</div>
     <div class="tab" data-page="mercado-trabalho">Mercado de Trabalho</div>
-    <div class="tab soon">Expectativas</div>
+    <div class="tab" data-page="expectativas">Expectativas</div>
+    <div class="tab" data-page="fontes">Fontes e Metodologia</div>
   </nav>
 </header>
 
@@ -271,6 +312,7 @@
       <div class="legend-row">
         <div class="legend-item"><i style="background:var(--blue)"></i>Dívida Bruta do Governo Geral</div>
         <div class="legend-item"><i style="background:var(--purple)"></i>Dívida Líquida do Setor Público</div>
+        <div class="legend-item"><i style="background:var(--green)"></i>Dívida Bruta do Governo Geral — Metodologia Padrão Internacional</div>
       </div>
       <div class="chart-wrap">
         <div class="chart-status" id="debtStatus">Carregando dados…</div>
@@ -279,6 +321,8 @@
       <div class="foot-note">
         <b>Fontes:</b> Banco Central do Brasil — SGS. Dívida Líquida do Setor Público: série 4513 (% do PIB) e série 4478 (R$ milhões).
         Dívida Bruta do Governo Geral: série 13762 (% do PIB) e série 13761 (R$ milhões), metodologia vigente a partir de 2008.
+        Dívida Bruta do Governo Geral — Metodologia Padrão Internacional: série 4537 (% do PIB) e série 4502 (R$ milhões), que o BCB chama de “metodologia utilizada até 2007”.
+        A diferença para a série oficial é que ela inclui toda a carteira de títulos do Tesouro no Banco Central, não só as operações compromissadas, como no critério do FMI.
       </div>
     </section>
 
@@ -406,6 +450,55 @@
         Hiato = (PIB observado − tendência) / tendência × 100. <b>Fonte:</b> IBGE — SIDRA, tabela 6612.
       </div>
     </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Contribuição para o Crescimento do PIB</h3>
+          <div class="sub" id="cardSubContribPib">Trimestre contra o mesmo trimestre do ano anterior, em p.p.</div>
+        </div>
+        <div class="toggle-group" id="contribPibToggle">
+          <button data-lado="demanda" class="on">Demanda</button>
+          <button data-lado="oferta">Oferta</button>
+        </div>
+      </div>
+      <div class="legend-row" id="legendContribPib"></div>
+      <div class="chart-wrap" style="height:380px;">
+        <div class="chart-status" id="contribPibStatus">Carregando dados…</div>
+        <canvas id="contribPibChart"></canvas>
+      </div>
+      <div class="foot-note">
+        <b>Método:</b> contribuição = peso do componente no PIB a preços correntes no mesmo trimestre do ano anterior × crescimento real do componente no período, em p.p. Importações entram com sinal negativo.
+        A soma das barras dá o crescimento do PIB (linha). “Estoques e discrepância” e “Discrepância” são o resíduo.<br>
+        <b>Fonte:</b> IBGE — Contas Nacionais Trimestrais, SIDRA 1846 (valores correntes) e 6612 (valores encadeados a preços de 1995).
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Atividade Mensal — IBC-Br, Indústria, Varejo e Serviços</h3>
+          <div class="sub" id="cardSubMensal">Índices com ajuste sazonal (2022 = 100)</div>
+        </div>
+        <div class="toggle-group" id="mensalToggle">
+          <button data-modo="indice" class="on">Índice</button>
+          <button data-modo="var_12m">Var. 12m</button>
+        </div>
+      </div>
+      <div class="rd-table-wrap" style="margin-bottom:6px;">
+        <table class="rd-table focus-table" id="mensalTable"><tbody><tr><td>Carregando dados…</td></tr></tbody></table>
+      </div>
+      <div class="legend-row" id="legendMensal"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="mensalStatus">Carregando dados…</div>
+        <canvas id="mensalChart"></canvas>
+      </div>
+      <div class="foot-note">
+        <b>Fontes:</b> IBC-Br — Banco Central do Brasil, SGS 24364 (com ajuste sazonal) e 24363 (sem ajuste, para o acumulado em 12 meses).
+        Indústria — IBGE, PIM-PF, SIDRA 8888 (indústria geral). Varejo — IBGE, PMC, SIDRA 8880 (volume de vendas do varejo). Serviços — IBGE, PMS, SIDRA 5906 (volume de serviços).
+        Índices rebaseados para a média de 2022 = 100, para ficarem comparáveis. Variação no mês: com ajuste sazonal. Variação em 12 meses: acumulada contra os 12 meses anteriores.
+      </div>
+    </section>
   </div>
 
   <div class="page" id="page-politica-monetaria" style="display:none">
@@ -474,13 +567,119 @@
         Para o ano em curso (ainda sem fechamento), usa-se a Selic mais recente e o IPCA acumulado até o último mês disponível — valor parcial, sem projeção.
       </div>
     </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Núcleos de Inflação</h3>
+          <div class="sub" id="sub_nucleos">Média dos núcleos do BCB contra a meta</div>
+        </div>
+        <div class="toggle-group" id="toggle_nucleos">
+          <button data-v="acum_12m" class="on">12 meses</button>
+          <button data-v="mm3_saar">MM3m SAAR</button>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_nucleos"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_nucleos">Carregando dados…</div>
+        <canvas id="chart_nucleos"></canvas>
+      </div>
+      <div class="foot-note"><b>Núcleos:</b> EX0 (sem alimentos no domicílio e monitorados, SGS 11427), EX3 (sem alimentos, energia, monitorados e itens voláteis, SGS 27839), médias aparadas com suavização MS (SGS 4466), dupla ponderação DP (SGS 16122) e percentil 55 P55 (SGS 28750), séries revisadas pela Nota Técnica BCB nº 57.
+        <b>MM3m SAAR:</b> média móvel de 3 meses da variação mensal dessazonalizada, anualizada; dessazonalização feita aqui (<span id="metodoSaNucleos">X-13</span>). A meta segue o CMN de cada ano (3% desde 2024); as linhas tracejadas são o intervalo de tolerância de 1,5 p.p.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Selic e Trajetória Esperada pelo Mercado</h3>
+          <div class="sub" id="sub_selic">Meta Selic e mediana do Focus por reunião do Copom</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_selic"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_selic">Carregando dados…</div>
+        <canvas id="chart_selic"></canvas>
+      </div>
+      <div class="foot-note"><b>Fontes:</b> meta Selic definida pelo Copom, SGS 432. Trajetória: Focus/BCB (API Olinda, ExpectativasMercadoSelic), mediana por reunião do Copom, base de cálculo de 30 dias.
+        As reuniões futuras estão em datas aproximadas (o Focus informa só o número da reunião, ex.: R1/2027); o nome da reunião aparece no tooltip.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Regra de Taylor</h3>
+          <div class="sub" id="sub_taylor">Selic efetiva contra a Selic sugerida pela regra</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_taylor"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_taylor">Carregando dados…</div>
+        <canvas id="chart_taylor"></canvas>
+      </div>
+      <div class="foot-note"><b>Regra:</b> i = r* + π<sup>e</sup> + 0,5 × (π<sup>e</sup> − meta) + 0,5 × hiato, com r* = <span id="taylorNeutro">5,0</span>% (juro neutro), π<sup>e</sup> = IPCA esperado para 12 meses (Focus, média do mês) e hiato = PIB trimestral dessazonalizado (SIDRA 1621) menos a tendência pelo filtro HP (λ = 1600).
+        Selic acima da linha da regra indica política mais apertada que a regra; abaixo, mais frouxa. É um exercício simples, com parâmetros fixos: o hiato pelo HP é revisado a cada novo trimestre e tende a ser menos confiável no fim da série.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Juro Real Ex-Ante x Juro Neutro</h3>
+          <div class="sub" id="sub_juroreal">Selic deflacionada pelo IPCA esperado para 12 meses</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_juroreal"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_juroreal">Carregando dados…</div>
+        <canvas id="chart_juroreal"></canvas>
+      </div>
+      <div class="foot-note"><b>Cálculo:</b> juro real ex-ante = (1 + Selic meta) ÷ (1 + IPCA esperado em 12 meses, Focus) − 1. A faixa sombreada é o intervalo de 4,5% a 5,5% em torno do juro neutro de 5%.
+        Acima da faixa, a política monetária é contracionista; abaixo, expansionista. Fontes: SGS 432 e Focus/BCB.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Transmissão pelo Crédito</h3>
+          <div class="sub" id="sub_credito">Concessões, taxa média, spread e inadimplência — total, PF e PJ</div>
+        </div>
+        <div class="toggle-group" id="toggle_credito">
+          <button data-v="concessoes" class="on">Concessões</button>
+          <button data-v="taxa">Taxa</button>
+          <button data-v="spread">Spread</button>
+          <button data-v="inadimplencia">Inadimplência</button>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_credito"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_credito">Carregando dados…</div>
+        <canvas id="chart_credito"></canvas>
+      </div>
+      <div class="foot-note"><b>Fonte:</b> Banco Central do Brasil — Estatísticas monetárias e de crédito (SGS). Concessões: 20631 / 20633 (PF) / 20632 (PJ), soma em 12 meses em R$ bilhões nominais.
+        Taxa média de juros: 20714 / 20716 / 20715 (% a.a.). Spread: 20783 / 20785 / 20784 (p.p.). Inadimplência acima de 90 dias: 21082 / 21084 / 21083 (% da carteira). Crédito total (recursos livres + direcionados).</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Câmbio</h3>
+          <div class="sub" id="sub_cambio">Dólar e taxa de câmbio real efetiva</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legend_cambio"></div>
+      <div class="chart-wrap" style="height:360px;">
+        <div class="chart-status" id="status_cambio">Carregando dados…</div>
+        <canvas id="chart_cambio"></canvas>
+      </div>
+      <div class="foot-note"><b>Fonte:</b> Banco Central do Brasil — SGS 3698 (dólar comercial, venda, média do mês, R$/US$, eixo esquerdo) e SGS 11752 (índice da taxa de câmbio real efetiva deflacionada pelo IPCA, jun/1994 = 100, eixo direito).
+        No índice real efetivo, alta = real mais desvalorizado contra a cesta de parceiros comerciais.</div>
+    </section>
   </div>
 
   <div class="page" id="page-inflacao" style="display:none">
     <div class="page-head">
       <div>
         <h2>IPCA — Decomposição</h2>
-        <p>Variação por grupo, índice de difusão e a quebra entre preços livres/monitorados e por durabilidade, com dados do SGS/Banco Central do Brasil.</p>
+        <p>Variação e contribuição de cada grupo para o IPCA, índice de difusão e a quebra entre preços livres/monitorados e por durabilidade. Dados do IBGE (SIDRA) e do Banco Central (SGS).</p>
       </div>
       <div>
         <div class="live">
@@ -509,8 +708,25 @@
         <div class="chart-status" id="gruposStatus">Carregando dados…</div>
         <canvas id="gruposChart"></canvas>
       </div>
+      <div class="foot-note" id="gruposFootNote">
+        <b>Fonte:</b> IBGE — SIDRA, tabela 7060 (variação acumulada em 12 meses, v2265). A barra “IPCA — Índice geral” é a referência.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Contribuição dos Grupos para o IPCA em 12 Meses</h3>
+          <div class="sub" id="cardSubContrib">Pontos percentuais (p.p.) do IPCA acumulado em 12 meses</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legendContrib"></div>
+      <div class="chart-wrap" style="height:400px;">
+        <div class="chart-status" id="contribStatus">Carregando dados…</div>
+        <canvas id="contribChart"></canvas>
+      </div>
       <div class="foot-note">
-        <b>Fonte:</b> Banco Central do Brasil — SGS (variação mensal por grupo do IPCA; acumulado em 12 meses calculado a partir do composto mensal).
+        <b>Método:</b> contribuição = soma, nos 12 meses, de peso do grupo no mês × variação do grupo no mês ÷ 100, com ajuste proporcional para que a soma dos grupos feche com o IPCA 12m oficial. Pesos (v66) e variações (v63): IBGE — SIDRA, tabela 7060. O tooltip mostra também o peso e a variação do último mês.
       </div>
     </section>
 
@@ -521,12 +737,13 @@
           <div class="sub">Percentual de subitens com alta de preço no mês</div>
         </div>
       </div>
+      <div class="legend-row" id="legendDifusao"></div>
       <div class="chart-wrap">
         <div class="chart-status" id="difusaoStatus">Carregando dados…</div>
         <canvas id="difusaoChart"></canvas>
       </div>
       <div class="foot-note">
-        <b>Fonte:</b> Banco Central do Brasil — SGS, série 21379. O índice de difusão mede a proporção de subitens do IPCA que tiveram variação de preço positiva no mês — quanto mais alto, mais generalizada a alta de preços entre os itens pesquisados.
+        <b>Fonte:</b> Banco Central do Brasil — SGS, série 21379. A linha mais forte é a média móvel de 3 meses, que tira o ruído mensal. O índice de difusão mede a proporção de subitens do IPCA que tiveram variação de preço positiva no mês — quanto mais alto, mais generalizada a alta de preços entre os itens pesquisados.
       </div>
     </section>
 
@@ -543,7 +760,7 @@
         <canvas id="livresChart"></canvas>
       </div>
       <div class="foot-note">
-        <b>Fonte:</b> Banco Central do Brasil — SGS (variação mensal por segmento; acumulado em 12 meses calculado a partir do composto mensal).
+        <b>Fonte:</b> Banco Central do Brasil — SGS, séries 11428 (livres), 4447 (comercializáveis), 4448 (não comercializáveis) e 4449 (monitorados). Variação mensal acumulada em 12 meses (composto). Comercializáveis e não comercializáveis são a abertura dos preços livres.
       </div>
     </section>
 
@@ -560,7 +777,7 @@
         <canvas id="duraveisChart"></canvas>
       </div>
       <div class="foot-note">
-        <b>Fonte:</b> Banco Central do Brasil — SGS (variação mensal por segmento; acumulado em 12 meses calculado a partir do composto mensal).
+        <b>Fonte:</b> Banco Central do Brasil — SGS, séries 10843 (duráveis), 10842 (semiduráveis), 10841 (não duráveis), 10844 (serviços) e 4449 (monitorados). Variação mensal acumulada em 12 meses (composto). Monitorados é outra classificação (preços administrados) e aparece só como referência.
       </div>
     </section>
   </div>
@@ -707,10 +924,108 @@
       </div>
     </section>
   </div>
+
+  <!-- ============================================================ -->
+  <!-- EXPECTATIVAS                                                  -->
+  <!-- ============================================================ -->
+  <div class="page" id="page-expectativas" style="display:none">
+    <div class="page-head">
+      <div>
+        <h2>Expectativas de Mercado</h2>
+        <p>Medianas do Boletim Focus para o ano corrente e os três seguintes, e o grau de ancoragem das expectativas de inflação em relação à meta.</p>
+      </div>
+      <div>
+        <div class="live">
+          <span class="dot" id="liveDotExp"></span>
+          <div>
+            <div class="live-title">Fonte: Focus/BCB</div>
+            <div class="live-sub" id="lastUpdateExp">Atualizado em —</div>
+          </div>
+        </div>
+        <div id="staleBadgeExp" style="display:none" class="stale-badge">última atualização automática falhou — exibindo dados em cache</div>
+      </div>
+    </div>
+
+    <section class="card" id="cardFocusQuadro">
+      <div class="card-head">
+        <div>
+          <h3>Focus — Mediana das Projeções</h3>
+          <div class="sub" id="cardSubFocus">Ano corrente e os três seguintes</div>
+        </div>
+        <div class="dl-group">
+          <button class="dl-btn" id="focusCsv" title="Baixar o quadro em CSV">CSV</button>
+          <button class="dl-btn" id="focusJson" title="Baixar o quadro em JSON">JSON</button>
+        </div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-item">Valor de hoje e, em cinza, a variação contra 4 semanas atrás.</div>
+        <div class="legend-item"><i style="background:#F5A623"></i>subiu</div>
+        <div class="legend-item"><i style="background:var(--green)"></i>caiu</div>
+      </div>
+      <div class="rd-table-wrap">
+        <table class="rd-table focus-table" id="focusTable"><tbody><tr><td>Carregando dados…</td></tr></tbody></table>
+      </div>
+      <div class="foot-note">
+        <b>Fonte:</b> Banco Central do Brasil — Sistema de Expectativas de Mercado (Focus), API Olinda, recurso ExpectativasMercadoAnuais.
+        Mediana das projeções informadas nos últimos 30 dias (base de cálculo 0, a mesma do relatório Focus). Selic e câmbio: fim de ano.
+        Passe o mouse sobre um valor para ver o número de respondentes.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h3>Desancoragem das Expectativas de Inflação</h3>
+          <div class="sub" id="cardSubDesanc">IPCA esperado, por horizonte, contra a meta de 3%</div>
+        </div>
+      </div>
+      <div class="legend-row" id="legendDesanc"></div>
+      <div class="chart-wrap" style="height:380px;">
+        <div class="chart-status" id="desancStatus">Carregando dados…</div>
+        <canvas id="desancChart"></canvas>
+      </div>
+      <div class="foot-note">
+        <b>Como ler:</b> quanto mais longe de 3% fica a expectativa de 2 e 3 anos à frente, menos o mercado acredita que a inflação volta para a meta, ou seja, mais desancoradas estão as expectativas.
+        A área sombreada é o intervalo de tolerância (1,5% a 4,5%).<br>
+        <b>Fonte:</b> Focus/BCB, API Olinda. IPCA próximos 12 meses: ExpectativasMercadoInflacao12Meses (suavizada). Ano + 1, + 2 e + 3: ExpectativasMercadoAnuais, IPCA do ano-calendário 1, 2 e 3 anos à frente da data da pesquisa. Última leitura de cada semana.
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FONTES E METODOLOGIA                                          -->
+  <!-- ============================================================ -->
+  <div class="page" id="page-fontes" style="display:none">
+    <div class="page-head">
+      <div>
+        <h2>Fontes e Metodologia</h2>
+        <p>Todas as séries usadas no painel: de onde vêm, o código oficial, a frequência, o que fazemos com o dado e a data do último dado disponível. Gerado a partir de <code>catalogo/series.yaml</code>.</p>
+      </div>
+      <div>
+        <div class="live">
+          <span class="dot"></span>
+          <div>
+            <div class="live-title">Catálogo de séries</div>
+            <div class="live-sub" id="lastUpdateFontes">Atualizado em —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="src-filters">
+      <select id="srcTema" aria-label="Filtrar por tema"><option value="">Todos os temas</option></select>
+      <select id="srcFonte" aria-label="Filtrar por fonte"><option value="">Todas as fontes</option></select>
+      <input id="srcBusca" type="search" placeholder="Buscar por nome ou código (ex.: 433, PNAD, Selic)" aria-label="Buscar série">
+      <span class="src-count" id="srcCount"></span>
+      <button class="dl-btn" id="srcDownloadCsv">Baixar catálogo (CSV)</button>
+    </div>
+    <div class="src-grid" id="srcGrid"><div class="chart-status" style="position:static">Carregando catálogo…</div></div>
+  </div>
 </main>
 
 <footer>
-  Dados via API oficial SGS/BCB · atualizados automaticamente 1x por dia via GitHub Actions
+  Fontes: Banco Central do Brasil (SGS e Focus), IBGE (SIDRA) e Tesouro Nacional (Tesouro Transparente e Tesouro Direto) · Elaboração: CIEM ·
+  dados atualizados automaticamente 1x por dia via GitHub Actions · <a href="#fontes" id="footerFontesLink">ver fontes e metodologia</a>
 </footer>
 <script>
 const COLORS = {
@@ -728,15 +1043,22 @@ Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.color = COLORS.white;
 
 // --- navegacao entre abas ---
+function abrirPagina(page){
+  const tabEl = document.querySelector(`nav .tab[data-page="${page}"]`);
+  if(!tabEl) return;
+  document.querySelectorAll('nav .tab').forEach(t => t.classList.toggle('active', t === tabEl));
+  document.querySelectorAll('main .page').forEach(p => {
+    p.style.display = (p.id === 'page-' + page) ? '' : 'none';
+  });
+}
 document.querySelectorAll('nav .tab[data-page]').forEach(tabEl => {
   tabEl.addEventListener('click', () => {
-    const page = tabEl.dataset.page;
-    document.querySelectorAll('nav .tab').forEach(t => t.classList.toggle('active', t === tabEl));
-    document.querySelectorAll('main .page').forEach(p => {
-      p.style.display = (p.id === 'page-' + page) ? '' : 'none';
-    });
+    abrirPagina(tabEl.dataset.page);
+    history.replaceState(null, '', '#' + tabEl.dataset.page);   // link direto para a aba
   });
 });
+window.addEventListener('hashchange', () => abrirPagina(location.hash.slice(1)));
+if(location.hash) abrirPagina(location.hash.slice(1));
 
 let DATA_PROMISE = null;
 
@@ -939,8 +1261,15 @@ async function buildDebtChart(){
     const liqBrl = filterFrom(toPoints(payload.series.divida_liquida_brl), 2007);
     const brutaBrl = filterFrom(toPoints(payload.series.divida_bruta_brl), 2007);
 
-    debtData.pct = mergeByDate(liqPct, brutaPct);
-    debtData.brl = mergeByDate(liqBrl, brutaBrl);
+    const intlPct = filterFrom(toPoints(payload.series.divida_bruta_intl_pct || []), 2007);
+    const intlBrl = filterFrom(toPoints(payload.series.divida_bruta_intl_brl || []), 2007);
+    // junta a 3a serie (padrao internacional) pela data, sem mexer no mergeByDate original
+    const comIntl = (base, extra) => {
+      const m = new Map(extra.map(p => [p.date.getTime(), p.value]));
+      return base.map(p => Object.assign({}, p, { c: m.has(p.date.getTime()) ? m.get(p.date.getTime()) : null }));
+    };
+    debtData.pct = comIntl(mergeByDate(liqPct, brutaPct), intlPct);
+    debtData.brl = comIntl(mergeByDate(liqBrl, brutaBrl), intlBrl);
     status.style.display = 'none';
 
     const labels = debtData.pct.map(p => p.date);
@@ -963,6 +1292,13 @@ async function buildDebtChart(){
             borderColor: COLORS.blue,
             backgroundColor: COLORS.blueSoft,
             fill: true, tension: 0.3, borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4
+          },
+          {
+            label: 'Dívida Bruta do Governo Geral — Metodologia Padrão Internacional',
+            data: debtData.pct.map(p => p.c),
+            borderColor: COLORS.green,
+            backgroundColor: 'rgba(126,217,168,0.14)',
+            fill: true, tension: 0.3, borderWidth: 2.2, pointRadius: 0, pointHoverRadius: 4, spanGaps: true
           }
         ]
       },
@@ -993,6 +1329,7 @@ document.getElementById('debtUnitToggle').addEventListener('click', (e) => {
   debtChart.data.labels = src.map(p => p.date);
   debtChart.data.datasets[0].data = src.map(p => p.a);
   debtChart.data.datasets[1].data = src.map(p => p.b);
+  debtChart.data.datasets[2].data = src.map(p => p.c);
   debtChart.options = debtOptions(unit);
   debtChart.update();
 });
@@ -1717,7 +2054,7 @@ async function buildJurosRealChart(){
 buildJurosRealChart();
 
 // ============================================================
-// Inflação — IPCA Decomposição (tabela 7060/SIDRA)
+// Inflação — IPCA Decomposição (grupos: SIDRA 7060; demais: SGS/BCB)
 // ============================================================
 
 let INFL_DATA_PROMISE = null;
@@ -1735,9 +2072,11 @@ async function getInflacaoData(){
 
 const INFL_LINE_COLORS = [COLORS.blue, COLORS.purple, COLORS.green, '#F5A623', '#E8749B'];
 
+const MESES_ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function fmtMesAnoInfl(iso){
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleString('pt-BR', { month: 'short', year: '2-digit' }).replace('.', '');
+  // "2026-11-01" -> "nov/26"
+  const [a, m] = iso.split('-');
+  return `${MESES_ABREV[parseInt(m, 10) - 1]}/${a.slice(2)}`;
 }
 
 function renderInflHeaderStatus(payload){
@@ -1750,6 +2089,12 @@ function renderInflHeaderStatus(payload){
   }
 }
 
+const INFL_TOOLTIP = {
+  backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
+  titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10
+};
+const fmtPct = (v, casas = 2) => (v === null || v === undefined) ? '—' : v.toFixed(casas).replace('.', ',') + '%';
+
 function renderGruposChart(grafico){
   const status = document.getElementById('gruposStatus');
   if(!grafico || !grafico.datas || !grafico.datas.length){
@@ -1761,29 +2106,41 @@ function renderGruposChart(grafico){
 
   const datas = grafico.datas;
   const idxAtual = datas.length - 1;
-  const idxAnterior = idxAtual - 12;
-  const nomes = Object.keys(grafico.grupos);
-
-  const atual = nomes.map(n => grafico.grupos[n][idxAtual]);
-  const anterior = idxAnterior >= 0 ? nomes.map(n => grafico.grupos[n][idxAnterior]) : nomes.map(() => null);
+  const idxAnterior = idxAtual - 12;   // eixo mensal sem buracos (garantido pelo script)
+  const nomesGrupos = grafico.ordem || Object.keys(grafico.grupos);
+  const temGeral = Array.isArray(grafico.indice_geral);
+  const nomes = (temGeral ? ['IPCA — Índice geral'] : []).concat(nomesGrupos);
+  const valor = (n, i) => {
+    if(i < 0) return null;
+    const arr = n === 'IPCA — Índice geral' ? grafico.indice_geral : grafico.grupos[n];
+    return arr && arr[i] !== undefined ? arr[i] : null;
+  };
+  const atual = nomes.map(n => valor(n, idxAtual));
+  const anterior = nomes.map(n => valor(n, idxAnterior));
 
   document.getElementById('legendGrupoAnterior').innerHTML =
-    idxAnterior >= 0 ? `<i style="background:var(--muted-2)"></i>Acum. ${fmtMesAnoInfl(datas[idxAnterior])}` : '';
+    idxAnterior >= 0 ? `<i style="background:var(--muted-2)"></i>Acum. 12m até ${fmtMesAnoInfl(datas[idxAnterior])}` : '';
   document.getElementById('legendGrupoAtual').innerHTML =
-    `<i style="background:var(--blue)"></i>Acum. ${fmtMesAnoInfl(datas[idxAtual])}`;
+    `<i style="background:var(--blue)"></i>Acum. 12m até ${fmtMesAnoInfl(datas[idxAtual])}`;
   document.getElementById('cardSubGrupos').textContent =
     idxAnterior >= 0
-      ? `${fmtMesAnoInfl(datas[idxAnterior])} vs. ${fmtMesAnoInfl(datas[idxAtual])}`
+      ? `Acumulado em 12 meses até ${fmtMesAnoInfl(datas[idxAtual])} vs. até ${fmtMesAnoInfl(datas[idxAnterior])}`
       : `Acumulado em 12 meses até ${fmtMesAnoInfl(datas[idxAtual])}`;
+  if(grafico.fonte && grafico.fonte.startsWith('SGS')){
+    document.getElementById('gruposFootNote').innerHTML =
+      '<b>Fonte:</b> Banco Central do Brasil — SGS (séries 1635 a 1643 e 433), 12m recomposto a partir da variação mensal. ' +
+      'Pode diferir em até 0,02 p.p. do número oficial do IBGE por arredondamento. Rode <code>python scripts/fetch_inflacao_data.py</code> para buscar direto do SIDRA.';
+  }
 
+  const corAtual = nomes.map(n => n === 'IPCA — Índice geral' ? COLORS.purple : COLORS.blue);
   const ctx = document.getElementById('gruposChart').getContext('2d');
   new Chart(ctx, {
     type: 'bar',
     data: {
       labels: nomes,
       datasets: [
-        { label: `Acum. ${idxAnterior >= 0 ? fmtMesAnoInfl(datas[idxAnterior]) : 'ano anterior'}`, data: anterior, backgroundColor: COLORS.muted, borderRadius: 3 },
-        { label: `Acum. ${fmtMesAnoInfl(datas[idxAtual])}`, data: atual, backgroundColor: COLORS.blue, borderRadius: 3 }
+        { label: `Acum. 12m até ${idxAnterior >= 0 ? fmtMesAnoInfl(datas[idxAnterior]) : 'ano anterior'}`, data: anterior, backgroundColor: COLORS.muted, borderRadius: 3 },
+        { label: `Acum. 12m até ${fmtMesAnoInfl(datas[idxAtual])}`, data: atual, backgroundColor: corAtual, borderRadius: 3 }
       ]
     },
     options: {
@@ -1791,11 +2148,7 @@ function renderGruposChart(grafico){
       responsive: true, maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: {
-          backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
-          titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10,
-          callbacks: { label: (c) => `${c.dataset.label}: ${c.raw === null ? '—' : c.raw.toFixed(2) + '%'}` }
-        }
+        tooltip: { ...INFL_TOOLTIP, callbacks: { label: (c) => `${c.dataset.label}: ${fmtPct(c.raw)}` } }
       },
       scales: {
         x: { grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 }, callback: (v) => `${v}%` } },
@@ -1805,7 +2158,58 @@ function renderGruposChart(grafico){
   });
 }
 
-function renderTimeSeriesChart(canvasId, statusId, grafico, seriesObj){
+function renderContribChart(grafico){
+  const status = document.getElementById('contribStatus');
+  const contrib = grafico && grafico.contribuicao_12m;
+  const datasC = contrib ? Object.keys(contrib).sort() : [];
+  if(!datasC.length){
+    status.innerHTML = '<div>Contribuição indisponível: precisa dos pesos do IBGE (SIDRA 7060).<br>Rode <code>python scripts/fetch_inflacao_data.py</code> para gerar.</div>';
+    status.style.display = 'flex';
+    return;
+  }
+  status.style.display = 'none';
+  const nomes = grafico.ordem || Object.keys(contrib[datasC[datasC.length - 1]]);
+  const dAtual = datasC[datasC.length - 1];
+  const dAnterior = datasC.length >= 13 ? datasC[datasC.length - 13] : null;
+  const atual = nomes.map(n => contrib[dAtual][n] ?? null);
+  const anterior = dAnterior ? nomes.map(n => contrib[dAnterior][n] ?? null) : null;
+  const soma = atual.reduce((a, v) => a + (v || 0), 0);
+  document.getElementById('cardSubContrib').textContent =
+    `Pontos percentuais do IPCA 12m até ${fmtMesAnoInfl(dAtual)} (soma: ${soma.toFixed(2).replace('.', ',')} p.p.)`;
+  document.getElementById('legendContrib').innerHTML =
+    (dAnterior ? `<div class="legend-item"><i style="background:var(--muted-2)"></i>12m até ${fmtMesAnoInfl(dAnterior)}</div>` : '') +
+    `<div class="legend-item"><i style="background:var(--blue)"></i>12m até ${fmtMesAnoInfl(dAtual)}</div>`;
+
+  const pesos = grafico.pesos_ultimo || {};
+  const varMes = grafico.var_mensal_ultimo || {};
+  const datasets = [];
+  if(anterior) datasets.push({ label: `12m até ${fmtMesAnoInfl(dAnterior)}`, data: anterior, backgroundColor: COLORS.muted, borderRadius: 3 });
+  datasets.push({ label: `12m até ${fmtMesAnoInfl(dAtual)}`, data: atual, backgroundColor: COLORS.blue, borderRadius: 3 });
+  new Chart(document.getElementById('contribChart').getContext('2d'), {
+    type: 'bar',
+    data: { labels: nomes, datasets },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { ...INFL_TOOLTIP, callbacks: {
+          label: (c) => `${c.dataset.label}: ${c.raw === null ? '—' : c.raw.toFixed(2).replace('.', ',') + ' p.p.'}`,
+          afterBody: (items) => {
+            const n = items[0].label;
+            return [`Peso em ${fmtMesAnoInfl(dAtual)}: ${fmtPct(pesos[n])}`, `Variação em ${fmtMesAnoInfl(dAtual)}: ${fmtPct(varMes[n])}`];
+          }
+        } }
+      },
+      scales: {
+        x: { grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 }, callback: (v) => `${v} p.p.` } },
+        y: { grid: { display: false }, ticks: { color: COLORS.white, font: { size: 11.5 } } }
+      }
+    }
+  });
+}
+
+function renderTimeSeriesChart(canvasId, statusId, grafico, seriesObj, opts = {}){
   const status = document.getElementById(statusId);
   if(!grafico || !grafico.datas || !grafico.datas.length){
     status.textContent = 'Sem dados disponíveis.';
@@ -1826,6 +2230,7 @@ function renderTimeSeriesChart(canvasId, statusId, grafico, seriesObj){
         borderColor: INFL_LINE_COLORS[i % INFL_LINE_COLORS.length],
         backgroundColor: 'transparent',
         borderWidth: 2,
+        ...((opts.estilos || {})[nome] || {}),
         pointRadius: 0,
         pointHoverRadius: 4,
         tension: 0.25,
@@ -1856,11 +2261,11 @@ function renderTimeSeriesChart(canvasId, statusId, grafico, seriesObj){
     }
   });
 
-  const legendId = canvasId === 'livresChart' ? 'legendLivres' : 'legendDuraveis';
+  const legendId = opts.legendId || (canvasId === 'livresChart' ? 'legendLivres' : 'legendDuraveis');
   const legendEl = document.getElementById(legendId);
   if(legendEl){
     legendEl.innerHTML = nomes.map((nome, i) =>
-      `<div class="legend-item"><i style="background:${INFL_LINE_COLORS[i % INFL_LINE_COLORS.length]}"></i>${nome}</div>`
+      `<div class="legend-item"><i style="background:${((opts.estilos || {})[nome] || {}).borderColor || INFL_LINE_COLORS[i % INFL_LINE_COLORS.length]}"></i>${nome}</div>`
     ).join('');
   }
 }
@@ -1871,12 +2276,23 @@ async function buildInflacaoPage(){
     renderInflHeaderStatus(payload);
     const g = payload.graficos || {};
     renderGruposChart(g.grupos);
-    renderTimeSeriesChart('difusaoChart', 'difusaoStatus', g.difusao, g.difusao ? { 'Índice de difusão': g.difusao.difusao_pct } : {});
-    renderTimeSeriesChart('livresChart', 'livresStatus', g.livres_monitorados, g.livres_monitorados ? g.livres_monitorados.series : {});
-    renderTimeSeriesChart('duraveisChart', 'duraveisStatus', g.duraveis_servicos, g.duraveis_servicos ? g.duraveis_servicos.series : {});
+    renderContribChart(g.grupos);
+    const difSeries = {};
+    if(g.difusao){
+      difSeries['Mensal'] = g.difusao.difusao_pct;
+      if(g.difusao.difusao_mm3) difSeries['Média móvel 3m'] = g.difusao.difusao_mm3;
+    }
+    renderTimeSeriesChart('difusaoChart', 'difusaoStatus', g.difusao, difSeries, {
+      legendId: 'legendDifusao',
+      estilos: { 'Mensal': { borderWidth: 1, borderColor: 'rgba(111,211,255,0.45)', tension: 0 }, 'Média móvel 3m': { borderWidth: 2.5, borderColor: COLORS.purple } }
+    });
+    // Monitorados aparece nos dois gráficos: mesma cor nos dois
+    const corMonitorados = { 'Monitorados': { borderColor: '#E8749B' } };
+    renderTimeSeriesChart('livresChart', 'livresStatus', g.livres_monitorados, g.livres_monitorados ? g.livres_monitorados.series : {}, { estilos: corMonitorados });
+    renderTimeSeriesChart('duraveisChart', 'duraveisStatus', g.duraveis_servicos, g.duraveis_servicos ? g.duraveis_servicos.series : {}, { estilos: corMonitorados });
   } catch(err){
     console.error(err);
-    ['gruposStatus', 'difusaoStatus', 'livresStatus', 'duraveisStatus'].forEach(id => {
+    ['gruposStatus', 'contribStatus', 'difusaoStatus', 'livresStatus', 'duraveisStatus'].forEach(id => {
       const el = document.getElementById(id);
       if(el){
         el.textContent = 'Não foi possível carregar data/inflacao_data.json (' + err.message + ')';
@@ -2257,6 +2673,604 @@ document.getElementById('avalNext').addEventListener('click', () => {
 });
 
 buildAvaliacao();
+
+// ============================================================
+// Download CSV/JSON em cada gráfico (exporta o que o gráfico está mostrando)
+// ============================================================
+function slugArquivo(txt){
+  return (txt || 'grafico').normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+}
+function baixarArquivo(nome, conteudo, tipo){
+  const blob = new Blob([conteudo], { type: tipo });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nome;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function dadosDoGrafico(chart){
+  // Junta as séries pelo rótulo do eixo (aceita data como array simples ou {x, y}).
+  const labels = (chart.data.labels || []).map(String);
+  const series = {};
+  const ordem = labels.slice();
+  const vistos = new Set(ordem);
+  chart.data.datasets.forEach((ds, i) => {
+    const nome = ds.label || `serie_${i + 1}`;
+    const mapa = {};
+    (ds.data || []).forEach((v, j) => {
+      if(v !== null && typeof v === 'object' && !Array.isArray(v)){
+        const x = String(v.x);
+        mapa[x] = (v.y === undefined ? null : v.y);
+        if(!vistos.has(x)){ vistos.add(x); ordem.push(x); }
+      } else if(j < labels.length){
+        mapa[labels[j]] = (v === undefined ? null : v);
+      }
+    });
+    series[nome] = mapa;
+  });
+  return { rotulos: ordem, series };
+}
+function exportarGrafico(card, formato){
+  const canvas = card.querySelector('canvas');
+  const chart = canvas && Chart.getChart(canvas);
+  const titulo = (card.querySelector('.card-head h3') || {}).textContent || 'grafico';
+  const sub = (card.querySelector('.card-head .sub') || {}).textContent || '';
+  if(!chart){ alert('O gráfico ainda não carregou.'); return; }
+  const { rotulos, series } = dadosDoGrafico(chart);
+  const nomes = Object.keys(series);
+  const base = slugArquivo(titulo);
+  if(formato === 'json'){
+    const payload = {
+      titulo: titulo.trim(), subtitulo: sub.trim(),
+      exportado_em: new Date().toISOString(),
+      fonte: 'Dashboard CIEM — ver aba Fontes e Metodologia',
+      dados: rotulos.map(r => Object.assign({ rotulo: r }, ...nomes.map(n => ({ [n]: series[n][r] ?? null }))))
+    };
+    baixarArquivo(base + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  } else {
+    // CSV no padrão do Excel em português: separador ";" e vírgula decimal
+    const esc = (t) => /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+    const num = (v) => (v === null || v === undefined || Number.isNaN(v)) ? '' : (typeof v === 'number' ? String(v).replace('.', ',') : esc(String(v)));
+    const linhas = [['rotulo'].concat(nomes).map(esc).join(';')];
+    rotulos.forEach(r => linhas.push([esc(r)].concat(nomes.map(n => num(series[n][r]))).join(';')));
+    baixarArquivo(base + '.csv', '﻿' + linhas.join('\r\n'), 'text/csv;charset=utf-8');
+  }
+}
+document.querySelectorAll('main section.card').forEach(card => {
+  const head = card.querySelector('.card-head');
+  if(!head || !card.querySelector('canvas')) return;
+  const grupo = document.createElement('div');
+  grupo.className = 'dl-group';
+  grupo.innerHTML = '<button class="dl-btn" data-fmt="csv" title="Baixar os dados do gráfico em CSV">CSV</button>' +
+                    '<button class="dl-btn" data-fmt="json" title="Baixar os dados do gráfico em JSON">JSON</button>';
+  grupo.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-fmt]');
+    if(b) exportarGrafico(card, b.dataset.fmt);
+  });
+  head.appendChild(grupo);
+});
+
+// ============================================================
+// Fontes e Metodologia — lê data/catalogo.json (gerado de catalogo/series.yaml)
+// ============================================================
+let CATALOGO = [];
+function escHtml(t){
+  return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtUltimoDado(d){
+  if(!d) return '—';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(d)) return fmtMesAnoInfl(d);
+  return d;
+}
+function renderCatalogo(){
+  const tema = document.getElementById('srcTema').value;
+  const fonte = document.getElementById('srcFonte').value;
+  const busca = document.getElementById('srcBusca').value.trim().toLowerCase();
+  const lista = CATALOGO.filter(s =>
+    (!tema || s.tema === tema) && (!fonte || s.fonte === fonte) &&
+    (!busca || [s.nome, s.codigo, s.sistema, s.transformacao, s.id].join(' ').toLowerCase().includes(busca)));
+  document.getElementById('srcCount').textContent = `${lista.length} de ${CATALOGO.length} séries`;
+  const grid = document.getElementById('srcGrid');
+  if(!lista.length){
+    grid.innerHTML = '<div class="chart-status" style="position:static">Nenhuma série com esses filtros.</div>';
+    return;
+  }
+  grid.innerHTML = lista.map(s => `
+    <div class="src-card">
+      <div class="src-tags">
+        <span class="src-tag fonte ${escHtml(s.fonte)}">${escHtml(s.fonte)}</span>
+        <span class="src-tag">${escHtml(s.tema)}</span>
+        <span class="src-tag">${escHtml(s.frequencia)}</span>
+      </div>
+      <h4>${escHtml(s.nome)}</h4>
+      <dl>
+        <dt>Sistema</dt><dd>${escHtml(s.sistema)}</dd>
+        <dt>Código</dt><dd>${escHtml(s.codigo)}</dd>
+        <dt>Unidade</dt><dd>${escHtml(s.unidade)}</dd>
+        <dt>Tratamento</dt><dd>${escHtml(s.transformacao)}</dd>
+        <dt>Último dado</dt><dd>${escHtml(fmtUltimoDado(s.ultimo_dado))}</dd>
+        <dt>Arquivo</dt><dd><a href="./${escHtml(s.arquivo)}" target="_blank" rel="noopener">${escHtml(s.arquivo)}</a></dd>
+      </dl>
+      <div class="src-links">
+        ${s.link ? `<a href="${escHtml(s.link)}" target="_blank" rel="noopener">Fonte oficial ↗</a>` : ''}
+        ${s.api ? `<a href="${escHtml(s.api)}" target="_blank" rel="noopener">API (últimos 12) ↗</a>` : ''}
+      </div>
+    </div>`).join('');
+}
+async function buildFontes(){
+  try {
+    const res = await fetch('./data/catalogo.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const payload = await res.json();
+    CATALOGO = payload.series || [];
+    document.getElementById('lastUpdateFontes').textContent = 'Atualizado em ' + fmtDateTime(payload.updated_at);
+    const preencher = (id, valores) => {
+      const sel = document.getElementById(id);
+      [...new Set(valores)].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+        .forEach(v => sel.insertAdjacentHTML('beforeend', `<option>${escHtml(v)}</option>`));
+    };
+    preencher('srcTema', CATALOGO.map(s => s.tema));
+    preencher('srcFonte', CATALOGO.map(s => s.fonte));
+    ['srcTema', 'srcFonte', 'srcBusca'].forEach(id => document.getElementById(id).addEventListener('input', renderCatalogo));
+    document.getElementById('srcDownloadCsv').addEventListener('click', () => {
+      const cols = ['id', 'nome', 'tema', 'fonte', 'sistema', 'codigo', 'frequencia', 'unidade', 'transformacao', 'ultimo_dado', 'arquivo', 'link'];
+      const esc = (t) => { t = String(t ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+      const linhas = [cols.join(';')].concat(CATALOGO.map(s => cols.map(c => esc(s[c])).join(';')));
+      baixarArquivo('catalogo-series-ciem.csv', '﻿' + linhas.join('\r\n'), 'text/csv;charset=utf-8');
+    });
+    renderCatalogo();
+  } catch(err){
+    console.error(err);
+    document.getElementById('srcGrid').innerHTML =
+      `<div class="chart-status" style="position:static">Não foi possível carregar data/catalogo.json (${escHtml(err.message)}). Rode python scripts/build_catalogo.py.</div>`;
+  }
+}
+buildFontes();
+
+// ============================================================
+// Expectativas — Focus (data/expectativas_data.json, gerado por scripts/fetch_expectativas.py)
+// ============================================================
+let EXP_PAYLOAD = null;
+function fmtNumBR(v, casas = 2){
+  return (v === null || v === undefined) ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+}
+function renderFocusQuadro(q){
+  const table = document.getElementById('focusTable');
+  if(!q || !q.linhas || !q.linhas.length){
+    table.innerHTML = '<tbody><tr><td>Sem dados. Rode python scripts/fetch_expectativas.py</td></tr></tbody>';
+    return;
+  }
+  const dp = q.data_pesquisa ? new Date(q.data_pesquisa.slice(0, 10) + 'T00:00:00').toLocaleDateString('pt-BR') : '—';
+  document.getElementById('cardSubFocus').textContent = `Pesquisa de ${dp} · ano corrente e os três seguintes`;
+  const head = `<thead><tr><th>Indicador</th><th>Unidade</th>${q.anos.map(a => `<th class="ano">${a}</th>`).join('')}</tr></thead>`;
+  const body = q.linhas.map(l => {
+    const cels = q.anos.map(a => {
+      const v = (l.valores || {})[a] || {};
+      const hoje = v.hoje, ant = v.ha_4_semanas;
+      let cls = '', delta = '';
+      if(hoje !== null && hoje !== undefined && ant !== null && ant !== undefined){
+        const d = Math.round((hoje - ant) * 100) / 100;
+        if(d > 0){ cls = 'up'; delta = `▲ ${fmtNumBR(d)}`; }
+        else if(d < 0){ cls = 'down'; delta = `▼ ${fmtNumBR(Math.abs(d))}`; }
+        else { delta = '='; }
+      }
+      const tip = `Hoje: ${fmtNumBR(hoje)} · há 1 semana: ${fmtNumBR(v.ha_1_semana)} · há 4 semanas: ${fmtNumBR(ant)} · respondentes: ${v.respondentes ?? '—'}`;
+      return `<td class="ano-ini ${cls}" title="${tip}">${fmtNumBR(hoje)}${delta ? `<small>${delta}</small>` : ''}</td>`;
+    }).join('');
+    return `<tr><td>${l.rotulo}</td><td style="color:var(--muted)">${l.unidade}</td>${cels}</tr>`;
+  }).join('');
+  table.innerHTML = head + `<tbody>${body}</tbody>`;
+}
+function exportarFocus(formato){
+  const q = EXP_PAYLOAD && EXP_PAYLOAD.graficos && EXP_PAYLOAD.graficos.quadro;
+  if(!q){ alert('Sem dados do Focus para exportar.'); return; }
+  if(formato === 'json'){
+    baixarArquivo('focus-medianas.json', JSON.stringify(q, null, 2), 'application/json');
+    return;
+  }
+  const num = (v) => (v === null || v === undefined) ? '' : String(v).replace('.', ',');
+  const linhas = ['indicador;unidade;ano;hoje;ha_1_semana;ha_4_semanas;respondentes'];
+  q.linhas.forEach(l => q.anos.forEach(a => {
+    const v = (l.valores || {})[a] || {};
+    linhas.push([l.rotulo, l.unidade, a, num(v.hoje), num(v.ha_1_semana), num(v.ha_4_semanas), v.respondentes ?? ''].join(';'));
+  }));
+  baixarArquivo('focus-medianas.csv', '﻿' + linhas.join('\r\n'), 'text/csv;charset=utf-8');
+}
+document.getElementById('focusCsv').addEventListener('click', () => exportarFocus('csv'));
+document.getElementById('focusJson').addEventListener('click', () => exportarFocus('json'));
+
+function renderDesancoragem(g){
+  const status = document.getElementById('desancStatus');
+  if(!g || !g.datas || !g.datas.length){
+    status.innerHTML = '<div>Sem dados. Rode <code>python scripts/fetch_expectativas.py</code></div>';
+    status.style.display = 'flex';
+    return;
+  }
+  status.style.display = 'none';
+  const meta = g.meta || { centro: 3, piso: 1.5, teto: 4.5 };
+  const series = [
+    { nome: 'IPCA próximos 12 meses', dados: g.ipca_12m, cor: COLORS.blue, largura: 2.2 },
+    { nome: 'IPCA ano + 1', dados: g.ipca_ano_mais_1, cor: COLORS.purple, largura: 1.8 },
+    { nome: 'IPCA ano + 2', dados: g.ipca_ano_mais_2, cor: '#F5A623', largura: 2.2 },
+    { nome: 'IPCA ano + 3', dados: g.ipca_ano_mais_3, cor: '#E8749B', largura: 2.2 }
+  ].filter(s => Array.isArray(s.dados) && s.dados.some(v => v !== null));
+  const ult = g.datas[g.datas.length - 1];
+  const ultTxt = new Date(ult + 'T00:00:00').toLocaleDateString('pt-BR');
+  const resumo = series.map(s => {
+    const v = [...s.dados].reverse().find(x => x !== null);
+    return `${s.nome.replace('IPCA ', '')}: ${fmtNumBR(v)}%`;
+  }).join(' · ');
+  document.getElementById('cardSubDesanc').textContent = `Semana de ${ultTxt} · ${resumo}`;
+  document.getElementById('legendDesanc').innerHTML =
+    series.map(s => `<div class="legend-item"><i class="line" style="background:${s.cor}"></i>${s.nome}</div>`).join('') +
+    `<div class="legend-item"><i class="band"></i>Meta ${fmtNumBR(meta.centro, 1)}% (${fmtNumBR(meta.piso, 1)}% a ${fmtNumBR(meta.teto, 1)}%)</div>`;
+
+  new Chart(document.getElementById('desancChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: g.datas,
+      datasets: series.map(s => ({
+        label: s.nome, data: s.dados, borderColor: s.cor, backgroundColor: 'transparent',
+        borderWidth: s.largura, pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: true
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
+          titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10,
+          callbacks: { label: (c) => `${c.dataset.label}: ${c.raw === null ? '—' : fmtNumBR(c.raw) + '%'}` } },
+        annotation: { annotations: {
+          banda: { type: 'box', yMin: meta.piso, yMax: meta.teto, backgroundColor: COLORS.purpleSoft, borderWidth: 0 },
+          centro: { type: 'line', yMin: meta.centro, yMax: meta.centro, borderColor: 'rgba(244,242,250,0.55)', borderWidth: 1.2, borderDash: [6, 4] }
+        } }
+      },
+      scales: {
+        x: { type: 'time', time: { unit: 'quarter', displayFormats: { quarter: 'MM/yy' }, tooltipFormat: 'dd/MM/yyyy' },
+             grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 } } },
+        y: { suggestedMin: 1, suggestedMax: 6, grid: { color: COLORS.grid },
+             ticks: { color: COLORS.white, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: (v) => `${v}%` } }
+      }
+    }
+  });
+}
+async function buildExpectativas(){
+  try {
+    const res = await fetch('./data/expectativas_data.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    EXP_PAYLOAD = await res.json();
+    document.getElementById('lastUpdateExp').textContent = 'Atualizado em ' + fmtDateTime(EXP_PAYLOAD.updated_at);
+    if(EXP_PAYLOAD.had_failure){
+      document.getElementById('liveDotExp').classList.add('warn');
+      document.getElementById('staleBadgeExp').style.display = 'inline-block';
+    }
+    const g = EXP_PAYLOAD.graficos || {};
+    renderFocusQuadro(g.quadro);
+    renderDesancoragem(g.desancoragem);
+  } catch(err){
+    console.error(err);
+    document.getElementById('focusTable').innerHTML =
+      '<tbody><tr><td>Ainda não há data/expectativas_data.json. Rode python scripts/fetch_expectativas.py para gerar.</td></tr></tbody>';
+    const st = document.getElementById('desancStatus');
+    st.innerHTML = '<div>Ainda não há data/expectativas_data.json.<br>Rode <code>python scripts/fetch_expectativas.py</code> para gerar.</div>';
+    st.style.display = 'flex';
+  }
+}
+buildExpectativas();
+
+// ============================================================
+// Atividade — contribuições do PIB e atividade mensal (data/atividade_extra_data.json)
+// ============================================================
+const ATV_CORES = [COLORS.blue, COLORS.purple, COLORS.green, '#F5A623', '#E8749B', '#8A82A6'];
+let ATV_EXTRA = null, contribPibChart = null, mensalChart = null;
+function triLabel(iso){
+  const [a, m] = iso.split('-');
+  return `${Math.floor((parseInt(m, 10) - 1) / 3) + 1}T${a.slice(2)}`;
+}
+function renderContribPib(lado){
+  const c = ATV_EXTRA && ATV_EXTRA.graficos && ATV_EXTRA.graficos.contribuicoes;
+  const status = document.getElementById('contribPibStatus');
+  if(!c || !c.datas || !c.datas.length){
+    status.innerHTML = '<div>Sem dados. Rode <code>python scripts/fetch_atividade_extra.py</code></div>';
+    status.style.display = 'flex';
+    return;
+  }
+  status.style.display = 'none';
+  const n = 16;   // últimos 4 anos
+  const datas = c.datas.slice(-n);
+  const comp = c[lado];
+  const nomes = Object.keys(comp);
+  const corDe = (nome, i) => /discrep/i.test(nome) ? '#8A82A6' : ATV_CORES[i % ATV_CORES.length];
+  const ult = c.datas.length - 1;
+  document.getElementById('cardSubContribPib').textContent =
+    `Trimestre contra o mesmo trimestre do ano anterior, em p.p. · PIB ${triLabel(c.datas[ult])}: ${fmtNumBR(c.pib_yoy[ult], 1)}%`;
+  document.getElementById('legendContribPib').innerHTML =
+    nomes.map((nome, i) => `<div class="legend-item"><i style="background:${corDe(nome, i)}"></i>${nome}</div>`).join('') +
+    '<div class="legend-item"><i class="line" style="background:var(--white)"></i>PIB (variação %)</div>';
+  const datasets = [{
+    type: 'line', label: 'PIB (variação %)', data: c.pib_yoy.slice(-n), borderColor: COLORS.white,
+    backgroundColor: COLORS.white, borderWidth: 2, pointRadius: 3, tension: 0.2, order: 0
+  }].concat(nomes.map((nome, i) => ({
+    type: 'bar', label: nome, data: comp[nome].slice(-n), backgroundColor: corDe(nome, i),
+    stack: 'contrib', order: 1, borderRadius: 2
+  })));
+  if(contribPibChart) contribPibChart.destroy();
+  contribPibChart = new Chart(document.getElementById('contribPibChart').getContext('2d'), {
+    data: { labels: datas.map(triLabel), datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
+          titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10,
+          callbacks: { label: (x) => `${x.dataset.label}: ${x.raw === null ? '—' : fmtNumBR(x.raw) + (x.dataset.type === 'line' ? '%' : ' p.p.')}` } }
+      },
+      scales: {
+        x: { stacked: true, grid: { display: false }, ticks: { color: COLORS.white, font: { size: 11 } } },
+        y: { stacked: true, grid: { color: COLORS.grid },
+             ticks: { color: COLORS.white, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: (v) => `${v}` } }
+      }
+    }
+  });
+}
+document.getElementById('contribPibToggle').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#contribPibToggle button').forEach(x => x.classList.toggle('on', x === b));
+  renderContribPib(b.dataset.lado);
+});
+
+function renderMensal(modo){
+  const m = ATV_EXTRA && ATV_EXTRA.graficos && ATV_EXTRA.graficos.mensal;
+  const status = document.getElementById('mensalStatus');
+  if(!m || !m.datas || !m.datas.length){
+    status.innerHTML = '<div>Sem dados. Rode <code>python scripts/fetch_atividade_extra.py</code></div>';
+    status.style.display = 'flex';
+    document.getElementById('mensalTable').innerHTML = '<tbody><tr><td>Sem dados.</td></tr></tbody>';
+    return;
+  }
+  status.style.display = 'none';
+  const nomes = Object.keys(m.indice);
+  // tabela do último mês
+  const corVar = (v) => v === null || v === undefined ? '' : (v >= 0 ? 'color:var(--green)' : 'color:#E8749B');
+  document.getElementById('mensalTable').innerHTML =
+    '<thead><tr><th>Indicador</th><th>Último dado</th><th>Var. no mês (dessaz.)</th><th>Var. acum. 12m</th></tr></thead><tbody>' +
+    nomes.map(n => {
+      const u = (m.ultimo || {})[n] || {};
+      return `<tr><td>${n}</td><td>${u.data ? fmtMesAnoInfl(u.data) : '—'}</td>` +
+             `<td style="${corVar(u.var_mm)}">${u.var_mm === null || u.var_mm === undefined ? '—' : fmtNumBR(u.var_mm, 1) + '%'}</td>` +
+             `<td style="${corVar(u.var_12m)}">${u.var_12m === null || u.var_12m === undefined ? '—' : fmtNumBR(u.var_12m, 1) + '%'}</td></tr>`;
+    }).join('') + '</tbody>';
+  const desde = m.datas.findIndex(d => d >= '2019-01-01');
+  const ini = desde < 0 ? 0 : desde;
+  const datas = m.datas.slice(ini);
+  const fonte = m[modo];
+  document.getElementById('cardSubMensal').textContent =
+    modo === 'indice' ? 'Índices com ajuste sazonal (média de 2022 = 100)' : 'Variação acumulada em 12 meses (%)';
+  document.getElementById('legendMensal').innerHTML =
+    nomes.map((n, i) => `<div class="legend-item"><i class="line" style="background:${ATV_CORES[i % ATV_CORES.length]}"></i>${n}</div>`).join('');
+  if(mensalChart) mensalChart.destroy();
+  mensalChart = new Chart(document.getElementById('mensalChart').getContext('2d'), {
+    type: 'line',
+    data: { labels: datas, datasets: nomes.map((n, i) => ({
+      label: n, data: fonte[n].slice(ini), borderColor: ATV_CORES[i % ATV_CORES.length], backgroundColor: 'transparent',
+      borderWidth: n === 'IBC-Br' ? 2.6 : 1.8, pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: true
+    })) },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1,
+          titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10,
+          callbacks: { label: (x) => `${x.dataset.label}: ${x.raw === null ? '—' : fmtNumBR(x.raw, 1) + (modo === 'indice' ? '' : '%')}` } }
+      },
+      scales: {
+        x: { type: 'time', time: { unit: 'year', displayFormats: { year: 'yyyy' }, tooltipFormat: 'MM/yyyy' },
+             grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 } } },
+        y: { grid: { color: COLORS.grid },
+             ticks: { color: COLORS.white, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: (v) => modo === 'indice' ? v : `${v}%` } }
+      }
+    }
+  });
+}
+document.getElementById('mensalToggle').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#mensalToggle button').forEach(x => x.classList.toggle('on', x === b));
+  renderMensal(b.dataset.modo);
+});
+
+async function buildAtividadeExtra(){
+  try {
+    const res = await fetch('./data/atividade_extra_data.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    ATV_EXTRA = await res.json();
+  } catch(err){
+    console.warn('atividade_extra_data.json indisponível:', err.message);
+    ATV_EXTRA = null;
+  }
+  renderContribPib('demanda');
+  renderMensal('indice');
+}
+buildAtividadeExtra();
+
+// ============================================================
+// Política Monetária — gráficos novos (data/politica_monetaria_extra_data.json)
+// ============================================================
+let PM_EXTRA = null;
+const PM_CHARTS = {};
+const PM_TOOLTIP = { backgroundColor: '#1E1834', borderColor: 'rgba(255,255,255,0.08)', borderWidth: 1, titleColor: COLORS.white, bodyColor: COLORS.white, padding: 10 };
+function pmSemDados(id, msg){
+  const st = document.getElementById('status_' + id);
+  st.innerHTML = `<div>${msg || 'Sem dados. Rode <code>python scripts/fetch_politica_monetaria_extra.py</code>'}</div>`;
+  st.style.display = 'flex';
+}
+function pmLegenda(id, itens){
+  document.getElementById('legend_' + id).innerHTML = itens.map(it =>
+    `<div class="legend-item"><i class="${it.tipo || 'line'}" style="background:${it.cor}${it.tracejado ? '; background: repeating-linear-gradient(90deg, ' + it.cor + ' 0 5px, transparent 5px 9px); width:16px; height:2px' : ''}"></i>${it.nome}</div>`).join('');
+}
+function pmLinha(id, labels, datasets, opts = {}){
+  document.getElementById('status_' + id).style.display = 'none';
+  if(PM_CHARTS[id]) PM_CHARTS[id].destroy();
+  const fmt = opts.fmt || ((v) => fmtNumBR(v) + '%');
+  PM_CHARTS[id] = new Chart(document.getElementById('chart_' + id).getContext('2d'), {
+    type: 'line',
+    data: { labels, datasets: datasets.map(d => Object.assign({ backgroundColor: 'transparent', borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.2, spanGaps: true }, d)) },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: Object.assign({}, PM_TOOLTIP, { callbacks: Object.assign({
+          label: (c) => `${c.dataset.label}: ${c.raw === null || c.raw === undefined ? '—' : fmt(typeof c.raw === 'object' ? c.raw.y : c.raw, c)}`
+        }, opts.callbacks || {}) }),
+        annotation: { annotations: opts.annotations || {} }
+      },
+      scales: Object.assign({
+        x: { type: 'time', time: { unit: opts.unit || 'year', displayFormats: { year: 'yyyy', quarter: 'MM/yy', month: 'MM/yy' }, tooltipFormat: opts.tooltipFormat || 'MM/yyyy' },
+             min: opts.xmin, grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 } } },
+        y: { grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: opts.yTick || ((v) => `${v}%`) } }
+      }, opts.scales || {})
+    }
+  });
+}
+function pmUltimo(arr){ for(let i = arr.length - 1; i >= 0; i--){ if(arr[i] !== null && arr[i] !== undefined) return arr[i]; } return null; }
+
+function renderNucleos(modo){
+  const n = PM_EXTRA && PM_EXTRA.graficos.nucleos;
+  if(!n || !n.datas) return pmSemDados('nucleos');
+  const fonte = n[modo];
+  const cores = { EX0: '#5D9CFF', EX3: COLORS.green, MS: '#F5A623', DP: '#E8749B', P55: '#C6A8FF' };
+  const ds = Object.keys(cores).filter(k => fonte[k]).map(k => ({ label: k, data: fonte[k], borderColor: cores[k], borderWidth: 1.2 }));
+  ds.push({ label: 'Média dos núcleos', data: fonte['Média dos núcleos'], borderColor: COLORS.white, borderWidth: 3 });
+  if(modo === 'acum_12m' && fonte.IPCA) ds.push({ label: 'IPCA cheio', data: fonte.IPCA, borderColor: COLORS.blue, borderWidth: 1.6, borderDash: [5, 4] });
+  ds.push({ label: 'Meta', data: n.meta, borderColor: 'rgba(244,242,250,0.55)', borderWidth: 1.2, stepped: true, tension: 0 });
+  ds.push({ label: 'Teto', data: n.meta.map(v => v + 1.5), borderColor: 'rgba(244,242,250,0.25)', borderWidth: 1, borderDash: [3, 4], stepped: true, tension: 0 });
+  ds.push({ label: 'Piso', data: n.meta.map(v => v - 1.5), borderColor: 'rgba(244,242,250,0.25)', borderWidth: 1, borderDash: [3, 4], stepped: true, tension: 0 });
+  const ult = n.datas[n.datas.length - 1];
+  document.getElementById('sub_nucleos').textContent =
+    `${modo === 'acum_12m' ? 'Acumulado em 12 meses' : 'Média móvel trimestral dessazonalizada e anualizada'} · média dos núcleos em ${fmtMesAnoInfl(ult)}: ${fmtNumBR(pmUltimo(fonte['Média dos núcleos']))}%`;
+  if(n.metodo_dessazonalizacao) document.getElementById('metodoSaNucleos').textContent = n.metodo_dessazonalizacao;
+  pmLegenda('nucleos', ds.filter(d => !['Teto', 'Piso'].includes(d.label)).map(d => ({ nome: d.label, cor: d.borderColor, tracejado: !!d.borderDash })));
+  pmLinha('nucleos', n.datas, ds);
+}
+
+function renderSelic(){
+  const s = PM_EXTRA && PM_EXTRA.graficos.selic;
+  if(!s || !s.historico) return pmSemDados('selic');
+  const hist = s.historico.datas.map((d, i) => ({ x: d, y: s.historico.valores[i] })).filter(p => p.x >= '2019-01-01');
+  const ultimo = hist[hist.length - 1];
+  const fut = (s.focus || []).map(f => ({ x: f.data_aprox, y: f.mediana, reuniao: f.reuniao }));
+  const ds = [{ label: 'Meta Selic', data: hist, borderColor: COLORS.blue, borderWidth: 2.4, stepped: true, tension: 0 }];
+  if(fut.length) ds.push({ label: 'Focus (mediana por reunião)', data: [ultimo].concat(fut), borderColor: '#F5A623', borderWidth: 2.2, borderDash: [6, 4], stepped: true, tension: 0, pointRadius: [0].concat(fut.map(() => 3)), pointBackgroundColor: '#F5A623' });
+  const dp = s.data_pesquisa_focus ? new Date(s.data_pesquisa_focus.slice(0, 10) + 'T00:00:00').toLocaleDateString('pt-BR') : null;
+  const fim = fut.length ? fut[fut.length - 1] : null;
+  document.getElementById('sub_selic').textContent =
+    `Meta atual: ${fmtNumBR(ultimo.y)}%` + (fim ? ` · Focus de ${dp}: ${fmtNumBR(fim.y)}% na ${fim.reuniao}` : ' · Focus por reunião indisponível');
+  pmLegenda('selic', [{ nome: 'Meta Selic', cor: COLORS.blue }, { nome: 'Focus (mediana por reunião)', cor: '#F5A623', tracejado: true }]);
+  pmLinha('selic', undefined, ds, {
+    tooltipFormat: 'dd/MM/yyyy',
+    callbacks: { title: (items) => { const r = items[0].raw && items[0].raw.reuniao; return r ? `Reunião ${r} (data aproximada)` : new Date(items[0].parsed.x).toLocaleDateString('pt-BR'); } },
+    scales: { x: { type: 'time', time: { unit: 'year', displayFormats: { year: 'yyyy' } }, grid: { color: COLORS.grid }, ticks: { color: COLORS.white, font: { size: 11 } } } }
+  });
+}
+
+function renderTaylor(){
+  const t = PM_EXTRA && PM_EXTRA.graficos.taylor;
+  if(!t || !t.datas) return pmSemDados('taylor');
+  if(t.parametros) document.getElementById('taylorNeutro').textContent = fmtNumBR(t.parametros.juro_neutro, 1);
+  const ds = [
+    { label: 'Selic efetiva (meta)', data: t.selic, borderColor: COLORS.blue, borderWidth: 2.4, stepped: true, tension: 0 },
+    { label: 'Regra de Taylor', data: t.taylor, borderColor: '#F5A623', borderWidth: 2.2 }
+  ];
+  const i = t.datas.length - 1;
+  const dif = (t.selic[i] ?? NaN) - (t.taylor[i] ?? NaN);
+  document.getElementById('sub_taylor').textContent =
+    `${fmtMesAnoInfl(t.datas[i])}: Selic ${fmtNumBR(t.selic[i])}% x regra ${fmtNumBR(t.taylor[i])}% (${dif >= 0 ? '+' : ''}${fmtNumBR(dif)} p.p.)`;
+  pmLegenda('taylor', ds.map(d => ({ nome: d.label, cor: d.borderColor })));
+  pmLinha('taylor', t.datas, ds, { callbacks: {
+    afterBody: (items) => { const k = items[0].dataIndex; return [`IPCA esperado 12m: ${fmtNumBR(t.ipca_esperado_12m[k])}%`, `Meta: ${fmtNumBR(t.meta[k])}%`, `Hiato: ${fmtNumBR(t.hiato[k])}%`]; }
+  } });
+}
+
+function renderJuroReal(){
+  const j = PM_EXTRA && PM_EXTRA.graficos.juro_real;
+  if(!j || !j.datas) return pmSemDados('juroreal');
+  const [lo, hi] = j.faixa_neutro || [4.5, 5.5];
+  const ds = [{ label: 'Juro real ex-ante', data: j.juro_real_ex_ante, borderColor: COLORS.purple, borderWidth: 2.4 }];
+  const i = j.datas.length - 1;
+  document.getElementById('sub_juroreal').textContent =
+    `${fmtMesAnoInfl(j.datas[i])}: ${fmtNumBR(j.juro_real_ex_ante[i])}% (Selic ${fmtNumBR(j.selic[i])}%, IPCA esperado ${fmtNumBR(j.ipca_esperado_12m[i])}%)`;
+  pmLegenda('juroreal', [{ nome: 'Juro real ex-ante', cor: COLORS.purple }, { nome: `Juro neutro ${fmtNumBR(j.neutro, 1)}% (faixa ${fmtNumBR(lo, 1)}% a ${fmtNumBR(hi, 1)}%)`, cor: COLORS.purpleSoft, tipo: 'band' }]);
+  pmLinha('juroreal', j.datas, ds, { annotations: {
+    banda: { type: 'box', yMin: lo, yMax: hi, backgroundColor: 'rgba(155,135,245,0.16)', borderWidth: 0 },
+    neutro: { type: 'line', yMin: j.neutro, yMax: j.neutro, borderColor: 'rgba(244,242,250,0.55)', borderWidth: 1.2, borderDash: [6, 4] },
+    zero: { type: 'line', yMin: 0, yMax: 0, borderColor: 'rgba(244,242,250,0.25)', borderWidth: 1 }
+  } });
+}
+
+function renderCredito(metrica){
+  const c = PM_EXTRA && PM_EXTRA.graficos.credito;
+  if(!c || !c.datas || !c[metrica]) return pmSemDados('credito');
+  const cores = { Total: COLORS.white, PF: COLORS.blue, PJ: COLORS.purple };
+  const un = (c.unidades || {})[metrica] || '';
+  const ds = ['Total', 'PF', 'PJ'].filter(k => c[metrica][k]).map(k => ({ label: k, data: c[metrica][k], borderColor: cores[k], borderWidth: k === 'Total' ? 2.6 : 1.8 }));
+  const titulo = { concessoes: 'Concessões', taxa: 'Taxa média de juros', spread: 'Spread', inadimplencia: 'Inadimplência' }[metrica];
+  document.getElementById('sub_credito').textContent = `${titulo} (${un}) · último dado: ${fmtMesAnoInfl(c.datas[c.datas.length - 1])}`;
+  pmLegenda('credito', ds.map(d => ({ nome: d.label, cor: d.borderColor })));
+  const suf = metrica === 'concessoes' ? '' : (metrica === 'spread' ? ' p.p.' : '%');
+  pmLinha('credito', c.datas, ds, {
+    fmt: (v) => metrica === 'concessoes' ? 'R$ ' + fmtNumBR(v, 0) + ' bi' : fmtNumBR(v) + suf,
+    yTick: (v) => metrica === 'concessoes' ? v.toLocaleString('pt-BR') : `${v}${suf.trim() === '%' ? '%' : ''}`
+  });
+}
+
+function renderCambio(){
+  const c = PM_EXTRA && PM_EXTRA.graficos.cambio;
+  if(!c || !c.datas) return pmSemDados('cambio');
+  const nomes = Object.keys(c.series);
+  const ds = nomes.map((n, i) => ({ label: n, data: c.series[n], borderColor: i === 0 ? COLORS.blue : '#F5A623', borderWidth: 2.2, yAxisID: i === 0 ? 'y' : 'y1' }));
+  const ult = (n) => pmUltimo(c.series[n]);
+  document.getElementById('sub_cambio').textContent = nomes.length
+    ? `Último mês: dólar R$ ${fmtNumBR(ult(nomes[0]))}` + (nomes[1] ? ` · real efetivo ${fmtNumBR(ult(nomes[1]), 1)}` : '') : '';
+  pmLegenda('cambio', ds.map(d => ({ nome: d.label, cor: d.borderColor })));
+  pmLinha('cambio', c.datas, ds, {
+    fmt: (v, ctx) => ctx && ctx.dataset.yAxisID === 'y' ? 'R$ ' + fmtNumBR(v) : fmtNumBR(v, 1),
+    scales: {
+      y: { position: 'left', grid: { color: COLORS.grid }, ticks: { color: COLORS.blue, font: { family: "'JetBrains Mono', monospace", size: 10.5 }, callback: (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) } },
+      y1: { position: 'right', grid: { display: false }, ticks: { color: '#F5A623', font: { family: "'JetBrains Mono', monospace", size: 10.5 } } }
+    }
+  });
+}
+
+function pmToggle(id, fn){
+  document.getElementById('toggle_' + id).addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if(!b) return;
+    document.querySelectorAll(`#toggle_${id} button`).forEach(x => x.classList.toggle('on', x === b));
+    fn(b.dataset.v);
+  });
+}
+pmToggle('nucleos', renderNucleos);
+pmToggle('credito', renderCredito);
+
+async function buildPoliticaMonetariaExtra(){
+  try {
+    const res = await fetch('./data/politica_monetaria_extra_data.json', { cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    PM_EXTRA = await res.json();
+    PM_EXTRA.graficos = PM_EXTRA.graficos || {};
+  } catch(err){
+    console.warn('politica_monetaria_extra_data.json indisponível:', err.message);
+    PM_EXTRA = null;
+  }
+  const passos = [['nucleos', () => renderNucleos('acum_12m')], ['selic', renderSelic], ['taylor', renderTaylor],
+                  ['juroreal', renderJuroReal], ['credito', () => renderCredito('concessoes')], ['cambio', renderCambio]];
+  passos.forEach(([id, fn]) => { try { fn(); } catch(e){ console.error(id, e); pmSemDados(id, 'Erro ao montar o gráfico: ' + e.message); } });
+}
+buildPoliticaMonetariaExtra();
 </script>
 </body>
 </html>
