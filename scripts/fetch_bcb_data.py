@@ -24,6 +24,9 @@ SERIES = {
     "divida_bruta_pct": 13762,        # Divida Bruta do Governo Geral, % do PIB (metodologia pos-2008)
     "divida_liquida_brl": 4478,       # Divida Liquida do Setor Publico, R$ milhoes (valor nominal)
     "divida_bruta_brl": 13761,        # Divida Bruta do Governo Geral, R$ milhoes (valor nominal, metodologia pos-2008)
+    "divida_bruta_intl_pct": 4537,    # Divida Bruta do Governo Geral, % do PIB - metodologia utilizada ate 2007
+                                      # (inclui toda a carteira de titulos do Tesouro no BCB; padrao internacional/FMI)
+    "divida_bruta_intl_brl": 4502,    # idem, R$ milhoes
     "divida_liquida_estatais_pct": 4510,  # Divida Liquida do Setor Publico (% PIB) - Empresas estatais federais
     "divida_liquida_estatais_usd": 4545,  # Divida Liquida do Setor Publico, saldos em US$ milhoes - Empresas estatais federais
 }

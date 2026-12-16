@@ -77,6 +77,8 @@ Gerado por GitHub Actions 1x por dia (.github/workflows/update-data.yml).
 """
 
 import json
+import os
+import shutil
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -239,22 +241,20 @@ def build_desemprego_sa():
     if len(valores) < 36:
         raise RuntimeError("desemprego_sa: serie curta demais para o X-13 (minimo recomendado: 3 anos)")
 
-    # x12path: tenta localizar o binario x13as automaticamente via o
-    # pacote "x13binary" (pip install x13binary), que empacota o binario
-    # do Census Bureau pronto pra uso -- funciona tanto local (Windows/
-    # Linux/Mac) quanto no runner do GitHub Actions, sem precisar mexer
-    # em PATH/X13PATH na mao. Se o pacote nao estiver instalado, cai pro
-    # comportamento padrao do statsmodels (procura no PATH ou em
-    # X13PATH/X12PATH). Se, mesmo assim, o binario nao for encontrado (ou
-    # a rotina X-13 falhar por qualquer outro motivo), cai no fallback
-    # 100% Python (STL) em vez de deixar "desemprego_sa" falhar todo dia
-    # -- ver nota logo abaixo.
-    x12path = None
-    try:
-        import x13binary
-        x12path = x13binary.find_x13_bin()
-    except ImportError:
-        pass  # pacote nao instalado -- statsmodels tenta o PATH/X13PATH normalmente
+    # x12path: procura o binario x13as na versao ASCII (a que o statsmodels
+    # sabe ler). Ordem: variavel X13PATH, depois "x13as" no PATH (no GitHub
+    # Actions ele vem do apt: "sudo apt-get install x13as").
+    #
+    # ATENCAO (corrigido em dez/2026): o pacote pip "x13binary" instala a
+    # versao HTML do programa (x13as_html), que grava a saida em .html em vez
+    # de .out/.err. O statsmodels nao consegue ler isso, entao o X-13 sempre
+    # falhava em silencio e o grafico ia pro fallback STL. Por isso ele foi
+    # removido do requirements.txt e nao e mais usado aqui.
+    x12path = os.environ.get("X13PATH") or shutil.which("x13as") or shutil.which("x13as.exe")
+    if x12path:
+        print(f"[desemprego_sa] usando X-13 em {x12path}")
+    else:
+        print("[desemprego_sa] aviso: x13as nao encontrado (X13PATH/PATH); vai cair no STL")
 
     try:
         resultado = x13_arima_analysis(valores, outlier=True, print_stdout=False, x12path=x12path)
@@ -446,23 +446,19 @@ if __name__ == "__main__":
 
 
 # ------------------------------------------------------------------
-# NOTA -- binario x13as no GitHub Actions
+# NOTA -- binario x13as
 # ------------------------------------------------------------------
-# build_desemprego_sa() depende do binario x13as (Census Bureau), que o
-# statsmodels chama por fora do Python -- nao vem com "pip install
-# statsmodels". Precisa entrar como um passo a mais no
-# .github/workflows/update-data.yml, ANTES de rodar este script, por
-# exemplo:
+# build_desemprego_sa() depende do binario x13as (Census Bureau) na versao
+# ASCII. No GitHub Actions ele e instalado pelo apt no workflow
+# (.github/workflows/update-data.yml):
 #
 #   - name: Instalar X-13ARIMA-SEATS
-#     run: |
-#       wget -q https://www2.census.gov/software/x-13arima-seats/x13as/unix-linux/program-archives/x13as_ascii-v1-1-b59.tar.gz
-#       mkdir -p x13as && tar -xzf x13as_ascii-v1-1-b59.tar.gz -C x13as
-#       chmod +x x13as/x13as
-#       echo "X13PATH=$PWD/x13as" >> "$GITHUB_ENV"
+#     run: sudo apt-get update && sudo apt-get install -y x13as
 #
-# (confira a versao/URL atual no site do Census antes de usar -- o link
-# muda de vez em quando). Sem esse passo, "desemprego_sa" simplesmente
-# falha todo dia e o painel cai pro cache anterior -- a pagina nunca
-# quebra, so o grafico fica sem a linha dessazonalizada ate o binario
-# ser instalado no runner.
+# Localmente:
+#   - Linux (Ubuntu/Debian): sudo apt-get install x13as
+#   - Windows/Mac: baixe o X-13ARIMA-SEATS no site do Census
+#     (https://www.census.gov/data/software/x13as.X-13ARIMA-SEATS.html),
+#     versao ASCII, e aponte a variavel de ambiente X13PATH para o
+#     executavel (ex.: set X13PATH=C:\x13as\x13as_ascii.exe).
+# Sem o binario o script nao quebra: cai no ajuste STL (statsmodels).
