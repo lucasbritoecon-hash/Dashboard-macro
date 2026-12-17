@@ -3086,12 +3086,7 @@
       }
     }
   },
-  "updated_at": "2026-12-16T21:05:39.466366+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "grupos",
-    "difusao",
-    "livres_monitorados",
-    "duraveis_servicos"
-  ]
+  "updated_at": "2026-12-17T17:42:45.143149+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }

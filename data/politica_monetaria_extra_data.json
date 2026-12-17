@@ -2243,7 +2243,7 @@
           "2026-06-18",
           "2026-08-06",
           "2026-09-17",
-          "2026-12-16"
+          "2026-12-17"
         ],
         "valores": [
           11.75,
@@ -6378,14 +6378,7 @@
       }
     }
   },
-  "updated_at": "2026-12-16T21:02:16.199912+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "nucleos",
-    "selic",
-    "taylor",
-    "juro_real",
-    "credito",
-    "cambio"
-  ]
+  "updated_at": "2026-12-17T17:42:18.364330+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }

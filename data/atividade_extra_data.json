@@ -2547,10 +2547,7 @@
       "falhas": []
     }
   },
-  "updated_at": "2026-12-16T20:54:08.713756+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "contribuicoes",
-    "mensal"
-  ]
+  "updated_at": "2026-12-17T17:41:20.965885+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }
