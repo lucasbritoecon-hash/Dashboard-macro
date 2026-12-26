@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T18:23:54.679841+00:00",
+  "updated_at": "2026-12-26T17:25:44.723786+00:00",
   "series": [
     {
       "id": "nominal_pct",
@@ -15,7 +15,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=5727",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5727/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "primario_pct",
@@ -31,7 +31,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=5793",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5793/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "nominal_brl",
@@ -47,7 +47,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=5012",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5012/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "primario_brl",
@@ -63,7 +63,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=5078",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.5078/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_liquida_pct",
@@ -79,7 +79,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4513",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4513/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_bruta_pct",
@@ -95,7 +95,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=13762",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13762/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_liquida_brl",
@@ -111,7 +111,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4478",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4478/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_bruta_brl",
@@ -127,7 +127,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=13761",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13761/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_bruta_intl_pct",
@@ -143,7 +143,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4537",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4537/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_bruta_intl_brl",
@@ -159,7 +159,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4502",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4502/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_liquida_estatais_pct",
@@ -175,7 +175,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4510",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4510/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "divida_liquida_estatais_usd",
@@ -191,7 +191,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4545",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4545/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:01.123389+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:04.744696+00:00"
     },
     {
       "id": "receita_despesa_gg",
@@ -207,7 +207,7 @@
       "link": "https://www.tesourotransparente.gov.br/publicacoes/estatisticas-fiscais-do-governo-geral",
       "api": null,
       "ultimo_dado": "2025-IV",
-      "arquivo_atualizado_em": "2026-12-25T18:23:22.712306+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:12.587071+00:00"
     },
     {
       "id": "pib",
@@ -223,7 +223,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/6612",
       "api": null,
       "ultimo_dado": "2025",
-      "arquivo_atualizado_em": "2026-12-25T18:22:04.088486+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:47.561186+00:00"
     },
     {
       "id": "fbcf",
@@ -239,7 +239,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/6612",
       "api": null,
       "ultimo_dado": "2025",
-      "arquivo_atualizado_em": "2026-12-25T18:22:04.088486+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:22:47.561186+00:00"
     },
     {
       "id": "pib_contrib_correntes",
@@ -255,7 +255,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/1846",
       "api": null,
       "ultimo_dado": "2026-07-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "pib_contrib_volume",
@@ -271,7 +271,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/6612",
       "api": null,
       "ultimo_dado": "2026-07-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "ibcbr_dessaz",
@@ -287,7 +287,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=24364",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24364/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "ibcbr_nsa",
@@ -303,7 +303,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=24363",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.24363/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "pim_pf",
@@ -319,7 +319,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/8888",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "pmc_varejo",
@@ -335,7 +335,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/8880",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "pms_servicos",
@@ -351,7 +351,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/5906",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:11.462873+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:12.831019+00:00"
     },
     {
       "id": "ipca_mensal",
@@ -367,7 +367,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=433",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:32.585041+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:57.502341+00:00"
     },
     {
       "id": "selic_meta",
@@ -383,7 +383,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=432",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026",
-      "arquivo_atualizado_em": "2026-12-25T18:23:31.482169+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:21.459427+00:00"
     },
     {
       "id": "focus_ipca",
@@ -399,7 +399,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:32.585041+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:57.502341+00:00"
     },
     {
       "id": "tesouro_implicita",
@@ -415,7 +415,7 @@
       "link": "https://www.tesourotransparente.gov.br/ckan/dataset/taxas-dos-titulos-ofertados-pelo-tesouro-direto",
       "api": null,
       "ultimo_dado": "2026-12-01",
-      "arquivo_atualizado_em": "2026-12-25T18:22:32.585041+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:23:57.502341+00:00"
     },
     {
       "id": "meta_inflacao",
@@ -447,7 +447,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=11427",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11427/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "nucleo_ex3",
@@ -463,7 +463,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=27839",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.27839/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "nucleo_ms",
@@ -479,7 +479,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4466",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4466/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "nucleo_dp",
@@ -495,7 +495,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=16122",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.16122/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "nucleo_p55",
@@ -511,7 +511,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=28750",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.28750/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "concessoes",
@@ -527,7 +527,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=20631",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20631, 20633 (PF), 20632 (PJ)/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "taxa_credito",
@@ -543,7 +543,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=20714",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20714, 20716 (PF), 20715 (PJ)/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "spread_credito",
@@ -559,7 +559,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=20783",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20783, 20785 (PF), 20784 (PJ)/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "inadimplencia",
@@ -575,7 +575,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=21082",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082, 21084 (PF), 21083 (PJ)/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "dolar_ptax",
@@ -591,7 +591,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=3698",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.3698/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "cambio_real_efetivo",
@@ -607,7 +607,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=11752",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11752/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "focus_selic_reuniao",
@@ -622,8 +622,8 @@
       "arquivo": "data/politica_monetaria_extra_data.json",
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
-      "ultimo_dado": "2026-12-25",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "ultimo_dado": "2026-12-26",
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "pib_dessaz_hiato",
@@ -639,7 +639,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/1621",
       "api": null,
       "ultimo_dado": "2026-12-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:01.261154+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:24:44.643827+00:00"
     },
     {
       "id": "ipca_geral_12m",
@@ -655,7 +655,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_alimentacao",
@@ -671,7 +671,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_habitacao",
@@ -687,7 +687,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_artigos_residencia",
@@ -703,7 +703,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_vestuario",
@@ -719,7 +719,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_transportes",
@@ -735,7 +735,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_saude",
@@ -751,7 +751,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_despesas_pessoais",
@@ -767,7 +767,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_educacao",
@@ -783,7 +783,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_comunicacao",
@@ -799,7 +799,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/7060",
       "api": null,
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_difusao",
@@ -815,7 +815,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=21379",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21379/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_livres",
@@ -831,7 +831,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=11428",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11428/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_comercializaveis",
@@ -847,7 +847,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4447",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4447/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_nao_comercializaveis",
@@ -863,7 +863,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4448",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4448/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_monitorados",
@@ -879,7 +879,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=4449",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4449/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_duraveis",
@@ -895,7 +895,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=10843",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10843/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_semiduraveis",
@@ -911,7 +911,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=10842",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10842/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_nao_duraveis",
@@ -927,7 +927,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=10841",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10841/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "ipca_servicos",
@@ -943,7 +943,7 @@
       "link": "https://www3.bcb.gov.br/sgspub/consultarvalores/consultarValoresSeries.do?method=consultarValores&optSelecionaSerie=10844",
       "api": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10844/dados/ultimos/12?formato=json",
       "ultimo_dado": "2026-11-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:42.083050+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:30.395203+00:00"
     },
     {
       "id": "focus_anual_1",
@@ -959,7 +959,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_anual_2",
@@ -975,7 +975,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_anual_3",
@@ -991,7 +991,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_anual_4",
@@ -1007,7 +1007,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_anual_5",
@@ -1023,7 +1023,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_anual_6",
@@ -1039,7 +1039,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "focus_ipca_12m",
@@ -1055,7 +1055,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-18",
-      "arquivo_atualizado_em": "2026-12-25T18:23:54.564876+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:44.574169+00:00"
     },
     {
       "id": "desocupacao",
@@ -1071,7 +1071,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/6381",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:46.831603+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:36.431742+00:00"
     },
     {
       "id": "informalidade",
@@ -1087,7 +1087,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/8513",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:46.831603+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:36.431742+00:00"
     },
     {
       "id": "desalentados",
@@ -1103,7 +1103,7 @@
       "link": "https://sidra.ibge.gov.br/tabela/6807",
       "api": null,
       "ultimo_dado": "2026-10-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:46.831603+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:36.431742+00:00"
     },
     {
       "id": "focus_desocupacao",
@@ -1119,7 +1119,7 @@
       "link": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/aplicacao",
       "api": null,
       "ultimo_dado": "2026-12-01",
-      "arquivo_atualizado_em": "2026-12-25T18:23:46.831603+00:00"
+      "arquivo_atualizado_em": "2026-12-26T17:25:36.431742+00:00"
     },
     {
       "id": "avaliacao_macro",

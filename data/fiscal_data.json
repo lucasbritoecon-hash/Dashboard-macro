@@ -13901,9 +13901,7 @@
       }
     ]
   },
-  "updated_at": "2026-12-25T18:22:01.123389+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "divida_liquida_brl"
-  ]
+  "updated_at": "2026-12-26T17:22:04.744696+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }
