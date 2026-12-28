@@ -1,7 +1,7 @@
 {
   "graficos": {
     "quadro": {
-      "data_pesquisa": "2026-12-18",
+      "data_pesquisa": "2026-12-24",
       "anos": [
         "2026",
         "2027",
@@ -15,26 +15,26 @@
           "unidade": "% no ano",
           "valores": {
             "2026": {
-              "hoje": 5.2,
-              "respondentes": 149,
+              "hoje": 5.21,
+              "respondentes": 151,
               "ha_1_semana": 5.2,
-              "ha_4_semanas": 5.15
+              "ha_4_semanas": 5.17
             },
             "2027": {
               "hoje": 5.38,
-              "respondentes": 149,
-              "ha_1_semana": 5.32,
-              "ha_4_semanas": 5.12
+              "respondentes": 151,
+              "ha_1_semana": 5.35,
+              "ha_4_semanas": 5.19
             },
             "2028": {
-              "hoje": 4.07,
-              "respondentes": 133,
+              "hoje": 4.1,
+              "respondentes": 136,
               "ha_1_semana": 4.02,
-              "ha_4_semanas": 4.0
+              "ha_4_semanas": 4.01
             },
             "2029": {
               "hoje": 4.0,
-              "respondentes": 123,
+              "respondentes": 125,
               "ha_1_semana": 4.0,
               "ha_4_semanas": 4.0
             }
@@ -61,11 +61,11 @@
               "hoje": 11.0,
               "respondentes": 134,
               "ha_1_semana": 11.0,
-              "ha_4_semanas": 11.0
+              "ha_4_semanas": 11.25
             },
             "2029": {
               "hoje": 10.5,
-              "respondentes": 115,
+              "respondentes": 116,
               "ha_1_semana": 10.5,
               "ha_4_semanas": 10.5
             }
@@ -77,26 +77,26 @@
           "unidade": "% no ano",
           "valores": {
             "2026": {
-              "hoje": 1.69,
-              "respondentes": 125,
+              "hoje": 1.67,
+              "respondentes": 124,
               "ha_1_semana": 1.7,
               "ha_4_semanas": 1.7
             },
             "2027": {
               "hoje": 0.6,
-              "respondentes": 124,
-              "ha_1_semana": 0.7,
-              "ha_4_semanas": 1.0
+              "respondentes": 123,
+              "ha_1_semana": 0.67,
+              "ha_4_semanas": 0.9
             },
             "2028": {
               "hoje": 1.6,
               "respondentes": 93,
-              "ha_1_semana": 1.58,
-              "ha_4_semanas": 1.71
+              "ha_1_semana": 1.6,
+              "ha_4_semanas": 1.69
             },
             "2029": {
-              "hoje": 1.97,
-              "respondentes": 81,
+              "hoje": 1.94,
+              "respondentes": 82,
               "ha_1_semana": 2.0,
               "ha_4_semanas": 2.0
             }
@@ -108,26 +108,26 @@
           "unidade": "R$/US$",
           "valores": {
             "2026": {
-              "hoje": 5.68,
-              "respondentes": 121,
-              "ha_1_semana": 5.6,
-              "ha_4_semanas": 5.55
+              "hoje": 5.67,
+              "respondentes": 120,
+              "ha_1_semana": 5.63,
+              "ha_4_semanas": 5.6
             },
             "2027": {
               "hoje": 5.55,
-              "respondentes": 122,
-              "ha_1_semana": 5.5,
+              "respondentes": 121,
+              "ha_1_semana": 5.51,
               "ha_4_semanas": 5.5
             },
             "2028": {
               "hoje": 5.6,
-              "respondentes": 96,
+              "respondentes": 95,
               "ha_1_semana": 5.6,
-              "ha_4_semanas": 5.5
+              "ha_4_semanas": 5.51
             },
             "2029": {
               "hoje": 5.61,
-              "respondentes": 91,
+              "respondentes": 90,
               "ha_1_semana": 5.6,
               "ha_4_semanas": 5.55
             }
@@ -140,27 +140,27 @@
           "valores": {
             "2026": {
               "hoje": -0.5,
-              "respondentes": 63,
+              "respondentes": 61,
               "ha_1_semana": -0.5,
               "ha_4_semanas": -0.5
             },
             "2027": {
               "hoje": -0.2,
-              "respondentes": 62,
-              "ha_1_semana": -0.31,
+              "respondentes": 60,
+              "ha_1_semana": -0.3,
               "ha_4_semanas": -0.4
             },
             "2028": {
-              "hoje": -0.15,
-              "respondentes": 56,
-              "ha_1_semana": -0.3,
+              "hoje": -0.12,
+              "respondentes": 54,
+              "ha_1_semana": -0.2,
               "ha_4_semanas": -0.3
             },
             "2029": {
-              "hoje": 0.0,
-              "respondentes": 49,
-              "ha_1_semana": -0.01,
-              "ha_4_semanas": -0.12
+              "hoje": 0.05,
+              "respondentes": 48,
+              "ha_1_semana": 0.0,
+              "ha_4_semanas": -0.1
             }
           }
         },
@@ -170,28 +170,28 @@
           "unidade": "% do PIB",
           "valores": {
             "2026": {
-              "hoje": 70.2,
-              "respondentes": 59,
+              "hoje": 70.17,
+              "respondentes": 57,
               "ha_1_semana": 70.2,
               "ha_4_semanas": 70.2
             },
             "2027": {
-              "hoje": 74.4,
-              "respondentes": 59,
-              "ha_1_semana": 74.45,
-              "ha_4_semanas": 74.45
+              "hoje": 74.3,
+              "respondentes": 57,
+              "ha_1_semana": 74.46,
+              "ha_4_semanas": 74.5
             },
             "2028": {
               "hoje": 78.3,
-              "respondentes": 55,
-              "ha_1_semana": 78.3,
-              "ha_4_semanas": 78.19
+              "respondentes": 53,
+              "ha_1_semana": 78.29,
+              "ha_4_semanas": 78.25
             },
             "2029": {
               "hoje": 80.8,
-              "respondentes": 48,
-              "ha_1_semana": 81.03,
-              "ha_4_semanas": 80.9
+              "respondentes": 47,
+              "ha_1_semana": 81.0,
+              "ha_4_semanas": 81.5
             }
           }
         }
@@ -458,7 +458,8 @@
         "2026-11-27",
         "2026-12-04",
         "2026-12-11",
-        "2026-12-18"
+        "2026-12-18",
+        "2026-12-25"
       ],
       "ipca_12m": [
         5.04,
@@ -719,7 +720,8 @@
         5.42,
         5.52,
         5.51,
-        5.52
+        5.52,
+        5.5
       ],
       "ipca_ano_mais_1": [
         3.36,
@@ -980,6 +982,7 @@
         5.19,
         5.32,
         5.32,
+        5.38,
         5.38
       ],
       "ipca_ano_mais_2": [
@@ -1241,7 +1244,8 @@
         4.0,
         4.02,
         4.02,
-        4.07
+        4.07,
+        4.1
       ],
       "ipca_ano_mais_3": [
         3.0,
@@ -1502,6 +1506,7 @@
         4.0,
         4.0,
         4.0,
+        4.0,
         4.0
       ],
       "meta": {
@@ -1512,10 +1517,7 @@
       }
     }
   },
-  "updated_at": "2026-12-27T18:05:06.066958+00:00",
-  "had_failure": true,
-  "failed_keys": [
-    "quadro",
-    "desancoragem"
-  ]
+  "updated_at": "2026-12-28T22:02:04.987281+00:00",
+  "had_failure": false,
+  "failed_keys": []
 }
