@@ -3,10 +3,10 @@
     "quadro": {
       "data_pesquisa": "2026-12-24",
       "anos": [
-        "2026",
         "2027",
         "2028",
-        "2029"
+        "2029",
+        "2030"
       ],
       "linhas": [
         {
@@ -14,12 +14,6 @@
           "rotulo": "IPCA",
           "unidade": "% no ano",
           "valores": {
-            "2026": {
-              "hoje": 5.21,
-              "respondentes": 151,
-              "ha_1_semana": 5.2,
-              "ha_4_semanas": 5.17
-            },
             "2027": {
               "hoje": 5.38,
               "respondentes": 151,
@@ -37,6 +31,12 @@
               "respondentes": 125,
               "ha_1_semana": 4.0,
               "ha_4_semanas": 4.0
+            },
+            "2030": {
+              "hoje": 3.95,
+              "respondentes": 120,
+              "ha_1_semana": 3.9,
+              "ha_4_semanas": 4.0
             }
           }
         },
@@ -45,12 +45,6 @@
           "rotulo": "Selic (fim de ano)",
           "unidade": "% a.a.",
           "valores": {
-            "2026": {
-              "hoje": 13.75,
-              "respondentes": 143,
-              "ha_1_semana": 13.75,
-              "ha_4_semanas": 13.75
-            },
             "2027": {
               "hoje": 12.75,
               "respondentes": 149,
@@ -68,6 +62,12 @@
               "respondentes": 116,
               "ha_1_semana": 10.5,
               "ha_4_semanas": 10.5
+            },
+            "2030": {
+              "hoje": 10.0,
+              "respondentes": 114,
+              "ha_1_semana": 10.0,
+              "ha_4_semanas": 10.25
             }
           }
         },
@@ -76,12 +76,6 @@
           "rotulo": "PIB",
           "unidade": "% no ano",
           "valores": {
-            "2026": {
-              "hoje": 1.67,
-              "respondentes": 124,
-              "ha_1_semana": 1.7,
-              "ha_4_semanas": 1.7
-            },
             "2027": {
               "hoje": 0.6,
               "respondentes": 123,
@@ -99,6 +93,12 @@
               "respondentes": 82,
               "ha_1_semana": 2.0,
               "ha_4_semanas": 2.0
+            },
+            "2030": {
+              "hoje": 2.0,
+              "respondentes": 81,
+              "ha_1_semana": 2.0,
+              "ha_4_semanas": 2.0
             }
           }
         },
@@ -107,12 +107,6 @@
           "rotulo": "Câmbio (fim de ano)",
           "unidade": "R$/US$",
           "valores": {
-            "2026": {
-              "hoje": 5.67,
-              "respondentes": 120,
-              "ha_1_semana": 5.63,
-              "ha_4_semanas": 5.6
-            },
             "2027": {
               "hoje": 5.55,
               "respondentes": 121,
@@ -130,6 +124,12 @@
               "respondentes": 90,
               "ha_1_semana": 5.6,
               "ha_4_semanas": 5.55
+            },
+            "2030": {
+              "hoje": 5.7,
+              "respondentes": 88,
+              "ha_1_semana": 5.65,
+              "ha_4_semanas": 5.6
             }
           }
         },
@@ -138,12 +138,6 @@
           "rotulo": "Resultado primário",
           "unidade": "% do PIB",
           "valores": {
-            "2026": {
-              "hoje": -0.5,
-              "respondentes": 61,
-              "ha_1_semana": -0.5,
-              "ha_4_semanas": -0.5
-            },
             "2027": {
               "hoje": -0.2,
               "respondentes": 60,
@@ -161,6 +155,12 @@
               "respondentes": 48,
               "ha_1_semana": 0.0,
               "ha_4_semanas": -0.1
+            },
+            "2030": {
+              "hoje": 0.2,
+              "respondentes": 45,
+              "ha_1_semana": 0.05,
+              "ha_4_semanas": -0.08
             }
           }
         },
@@ -169,12 +169,6 @@
           "rotulo": "Dívida líquida do setor público",
           "unidade": "% do PIB",
           "valores": {
-            "2026": {
-              "hoje": 70.17,
-              "respondentes": 57,
-              "ha_1_semana": 70.2,
-              "ha_4_semanas": 70.2
-            },
             "2027": {
               "hoje": 74.3,
               "respondentes": 57,
@@ -192,6 +186,12 @@
               "respondentes": 47,
               "ha_1_semana": 81.0,
               "ha_4_semanas": 81.5
+            },
+            "2030": {
+              "hoje": 83.9,
+              "respondentes": 44,
+              "ha_1_semana": 84.08,
+              "ha_4_semanas": 84.62
             }
           }
         }
@@ -1517,7 +1517,7 @@
       }
     }
   },
-  "updated_at": "2026-12-31T19:34:07.781085+00:00",
+  "updated_at": "2027-01-01T19:31:03.245240+00:00",
   "had_failure": false,
   "failed_keys": []
 }
